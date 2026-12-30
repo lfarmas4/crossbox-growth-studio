@@ -19,10 +19,16 @@ const MOCK_TELEMETRY = {
   health: { overall: 91, status: 'HEALTHY', breakdown: { geoScore: 80, contentScore: 100, competitorCoveragePct: 100, freshnessPct: 100 } },
   catalogQuality: { averageScore: 100, allPassed: true, items: [] },
   geoSeo: {
-    score: 80,
+    score: 100,
     verdict: 'PASS',
     botsAllowed: ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
     checks: [{ code: 'GEO-ROBOTS', label: 'Bots IA permitidos (4/4)', passed: true, detail: 'OK' }],
+  },
+  technicalBenchmarks: {
+    score: 100,
+    verdict: 'PASS',
+    medianTtfbMs: 210,
+    checks: [{ code: 'SOCIAL-TWITTER', standard: 'X / Twitter Cards Spec', label: 'Meta name="twitter:card" estándar', passed: true, detail: 'OK' }],
   },
   competitors: [
     { id: 'wodify', name: 'Wodify', url: 'https://www.wodify.com/pricing', baselineUsd: '$99–$399/mes', status: 200, reachable: true, ms: 320, sha: 'abc123def456', priceSignals: ['$100'], changedSinceLastRun: false },
@@ -134,6 +140,8 @@ describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab U
     expect(screen.getByText(/Blog pendiente de deploy en crossbox\.lat/i)).toBeInTheDocument();
     expect(screen.getByText(/Autonomous Monitor, Audit & Daily Content Factory/i)).toBeInTheDocument();
     expect(screen.getByText(/osp-marketing-tools/i)).toBeInTheDocument();
+    expect(screen.getByText(/Auto-Prompt Generado Automáticamente/i)).toBeInTheDocument();
+    expect(screen.getByText(/SOCIAL-TWITTER/i)).toBeInTheDocument();
 
     // Auditor interactivo detecta cliché IA en tiempo real
     const draftBox = screen.getByLabelText(/Texto para auditar con OSP/i);

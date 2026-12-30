@@ -501,7 +501,7 @@ export function generate10OrganicAssets({ topic, summary, targetPath = '/crecer'
     ],
     linkedinPost: `Hablando con dueños de boxes en Quito, Guayaquil y Cuenca, este tema sale todas las semanas: ${cleanTopic}.\n\n${sum}\n\n3 claves concretas en USD:\n→ ${kp[0]}\n→ ${kp[1]}\n→ ${kp[2]}\n\nRevisa el análisis completo y la plantilla financiera Excel gratuita aquí:\n${liUrl}\n\n#CrossFitEcuador #SaaSEcuador #EmprendimientoEcuador`,
     xThread: [
-      `1/3 ${cleanTopic}\n\n${sum.slice(0, 140)}\n\nHilo rápido con números reales en USD para Ecuador 👇`,
+      `1/3 ${cleanTopic.slice(0, 88)}\n\n${sum.slice(0, 105)}\n\nNúmeros reales en USD para Ecuador 👇`,
       `2/3 Lo que más impacta tu caja:\n• ${kp[0].slice(0, 100)}\n• ${kp[1].slice(0, 100)}`,
       `3/3 Guía completa + calculadora gratuita USD:\n${xUrl}\n\nO activa un módulo gratis en crossbox.lat/crecer`,
     ],

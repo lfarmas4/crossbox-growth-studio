@@ -16,8 +16,10 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  OFFICIAL_BENCHMARK_STACK,
   VERIFIED_GITHUB_MCP_STACK,
   auditSingleDraft,
+  generateRemediationAutoPrompt,
 } from '../engine/auditEngine';
 
 const MCP_CONFIG_SNIPPET = JSON.stringify(
@@ -78,10 +80,15 @@ export default function MonitorAuditTab({
 
   const health = telemetry?.health || { overall: 0, status: 'ATTENTION', breakdown: {} };
   const geo = telemetry?.geoSeo;
+  const tech = telemetry?.technicalBenchmarks;
   const competitors = telemetry?.competitors || [];
   const daily = telemetry?.dailyCreation;
   const alerts = telemetry?.alerts || [];
   const reachableComp = competitors.filter((c) => c.reachable).length;
+  const autoPrompt = useMemo(
+    () => telemetry?.autoPrompt || (telemetry ? generateRemediationAutoPrompt(telemetry) : null),
+    [telemetry]
+  );
 
   return (
     <div className="space-y-6">
@@ -133,12 +140,22 @@ export default function MonitorAuditTab({
         )}
       </section>
 
-      {/* 4 KPIs Reales Medibles */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* 5 KPIs Reales Medibles */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-xl border border-lime-500/30 bg-lime-500/10 p-4">
           <p className="text-[10px] font-bold uppercase text-lime-300">Salud Global</p>
           <p className="mt-1 text-2xl font-black text-lime-300">{health.overall}/100</p>
-          <p className="text-[11px] text-zinc-400">Pipeline + GEO + Copy</p>
+          <p className="text-[11px] text-zinc-400">Todos los marcadores</p>
+        </div>
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+          <p className="text-[10px] font-bold uppercase text-zinc-400">GEO/SEO AI Search</p>
+          <p className="mt-1 text-2xl font-black text-sky-300">{geo?.score ?? 0}/100</p>
+          <p className="text-[11px] text-zinc-400">{geo?.botsAllowed?.length ?? 0}/4 bots IA OK</p>
+        </div>
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+          <p className="text-[10px] font-bold uppercase text-zinc-400">Estándares Oficiales</p>
+          <p className="mt-1 text-2xl font-black text-emerald-300">{tech?.score ?? 0}/100</p>
+          <p className="text-[11px] text-zinc-400">Schema/OG/CWV/OWASP</p>
         </div>
         <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
           <p className="text-[10px] font-bold uppercase text-zinc-400">Calidad OSP / Promptfoo</p>
@@ -146,16 +163,35 @@ export default function MonitorAuditTab({
           <p className="text-[11px] text-zinc-400">Promedio catálogo SEO</p>
         </div>
         <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
-          <p className="text-[10px] font-bold uppercase text-zinc-400">GEO/SEO crossbox.lat</p>
-          <p className="mt-1 text-2xl font-black text-sky-300">{geo?.score ?? 0}/100</p>
-          <p className="text-[11px] text-zinc-400">{geo?.botsAllowed?.length ?? 0}/4 bots IA OK</p>
-        </div>
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
           <p className="text-[10px] font-bold uppercase text-zinc-400">Competidores En Vivo</p>
           <p className="mt-1 text-2xl font-black text-amber-300">{reachableComp}/{competitors.length || 6}</p>
           <p className="text-[11px] text-zinc-400">{competitors.filter((c) => c.changedSinceLastRun).length} cambios detectados</p>
         </div>
       </div>
+
+      {/* Auto-Prompt Automático de Remediación / Expansión */}
+      {autoPrompt && (
+        <section className={`rounded-2xl border p-5 space-y-3 ${autoPrompt.openGaps === 0 ? 'border-lime-500/40 bg-lime-500/10' : 'border-amber-500/40 bg-amber-500/10'}`}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-wider text-lime-300">
+                🤖 Auto-Prompt Generado Automáticamente desde el Monitor
+              </p>
+              <h2 className="text-sm font-black text-white">{autoPrompt.title}</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onCopy('auto_prompt', autoPrompt.prompt)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-lime-400 px-3.5 py-2 text-xs font-black text-black hover:bg-lime-300"
+            >
+              {copiedKey === 'auto_prompt' ? <><Check size={13} /> Auto-Prompt Copiado</> : <><Copy size={13} /> Copiar Auto-Prompt</>}
+            </button>
+          </div>
+          <pre className="max-h-52 overflow-auto whitespace-pre-wrap rounded-xl border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-[11px] leading-5 text-zinc-200">
+            {autoPrompt.prompt}
+          </pre>
+        </section>
+      )}
 
       {/* Alertas Activas Detectadas por el Auditor */}
       <section className="rounded-2xl border border-amber-500/25 bg-zinc-900/70 p-5">
@@ -303,6 +339,35 @@ export default function MonitorAuditTab({
         </div>
       </section>
 
+      {/* Estándares Técnicos Oficiales (Google Search Central / Schema / OG / X / CWV / OWASP / Lychee) */}
+      {tech?.checks?.length > 0 && (
+        <section className="rounded-2xl border border-emerald-500/30 bg-zinc-900/70 p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="inline-flex items-center gap-2 text-sm font-black text-emerald-300">
+              <ShieldCheck size={15} /> Marcadores Oficiales (Google Search Central · Schema.org · OpenGraph · web.dev · OWASP)
+            </h3>
+            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-black ${badgeClass(tech.verdict)}`}>
+              {tech.score}/100 · {tech.verdict}
+            </span>
+          </div>
+          <div className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+            {tech.checks.map((c) => (
+              <div key={c.code} className="rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-xs space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-black text-white">{c.code}</span>
+                  <span className={`rounded px-2 py-0.5 text-[10px] font-black ${c.passed ? 'bg-lime-500/20 text-lime-300' : 'bg-amber-500/20 text-amber-300'}`}>
+                    {c.passed ? 'ENCENDIDO' : 'PENDIENTE'}
+                  </span>
+                </div>
+                <p className="text-[10px] font-bold text-emerald-300">{c.standard}</p>
+                <p className="text-zinc-300">{c.label}</p>
+                <p className="text-[11px] text-zinc-400">{c.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* GEO/SEO crossbox.lat + Competidores Reales */}
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3">
@@ -427,6 +492,28 @@ export default function MonitorAuditTab({
               </p>
             </div>
           ))}
+        </div>
+
+        <div className="border-t border-zinc-800 pt-4 space-y-2.5">
+          <p className="text-[10px] font-black uppercase tracking-wider text-emerald-300">
+            Herramientas Oficiales de Auditoría &amp; Foros Web (GitHub + web.dev + Schema.org + OWASP)
+          </p>
+          <div className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+            {OFFICIAL_BENCHMARK_STACK.map((item) => (
+              <div key={item.id} className="rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-xs space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-black text-white">{item.repo}</span>
+                  <span className={`rounded px-2 py-0.5 text-[10px] font-black ${item.measuredHere ? 'bg-lime-500/20 text-lime-300' : 'bg-zinc-800 text-zinc-300'}`}>
+                    {item.measuredHere ? 'MEDIDO AQUÍ' : `★ ${item.stars}`}
+                  </span>
+                </div>
+                <p className="text-zinc-400">{item.standard}</p>
+                <p className="truncate rounded bg-zinc-900 px-2 py-1 font-mono text-[10px] text-zinc-300" title={item.installCmd}>
+                  {item.installCmd}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
