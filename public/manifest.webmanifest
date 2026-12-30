@@ -1,0 +1,9 @@
+{
+  "name": "CrossBox Growth Studio",
+  "short_name": "CB Studio",
+  "description": "Creador de contenido orgánico, CRM WhatsApp y Centro de Control 1-Botón para CrossBox Ecuador ($0/mes).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#c6f432"
+}
