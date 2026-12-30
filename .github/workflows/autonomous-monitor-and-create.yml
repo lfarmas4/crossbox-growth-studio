@@ -29,15 +29,17 @@ jobs:
       - run: npm install
       - name: Run Live GEO/SEO, Competitor Watch & OSP/Promptfoo Quality Gate
         run: node scripts/live-monitor-and-audit.mjs
+      - name: Run 18-Test Contrasted Security, AI-Science & Startup-Program Audit
+        run: node scripts/security-and-standards-audit.mjs --pass=cloud-cron
       - name: Run Unit & Audit Quality Gate Tests
         run: npm test
-      - name: Commit updated live-telemetry.json (audit trail)
+      - name: Commit updated live telemetry & security audit trail
         run: |
           git config user.name "crossbox-growth-auditor[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet public/live-telemetry.json; then
-            git add public/live-telemetry.json
-            git commit -m "chore(monitor): update live telemetry, competitor watch & daily OSP audit [skip ci]"
+          if ! git diff --quiet public/live-telemetry.json public/security-audit-report.json; then
+            git add public/live-telemetry.json public/security-audit-report.json
+            git commit -m "chore(monitor): update live telemetry, 18-test security audit & OSP pack [skip ci]"
             git push
           fi
       - name: Build Growth Studio with fresh live telemetry

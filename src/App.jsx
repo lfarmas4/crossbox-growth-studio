@@ -16,6 +16,7 @@ import {
   FlaskConical,
   Gem,
   LifeBuoy,
+  Lock,
   MessageCircle,
   PauseCircle,
   PlayCircle,
@@ -65,6 +66,7 @@ import {
 } from './engine/studioEngine';
 import { auditContentPack } from './engine/auditEngine';
 import MonitorAuditTab from './components/MonitorAuditTab';
+import SecurityProgramsTab from './components/SecurityProgramsTab';
 
 const STORAGE_KEY = 'crossbox_growth_studio_state_v1';
 const STUDIO_REPO = 'lfarmas4/crossbox-growth-studio';
@@ -72,6 +74,7 @@ const STUDIO_REPO = 'lfarmas4/crossbox-growth-studio';
 const TABS = [
   { id: 'autopilot', label: '🤖 Autopilot', icon: Bot },
   { id: 'monitor', label: '📡 Monitor Live', icon: ShieldCheck },
+  { id: 'security', label: '🛡️ Seguridad & Prog.', icon: Lock },
   { id: 'content', label: '✨ Contenido 1→10', icon: Sparkles },
   { id: 'crm', label: '👥 CRM & WA', icon: Users },
   { id: 'sales', label: '📖 Ventas & Obj.', icon: BookOpen },
@@ -125,8 +128,9 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [showSettings, setShowSettings] = useState(false);
 
-  // Live Monitoring & Active Auditor state (real GitHub Actions + live-telemetry.json)
+  // Live Monitoring & Active Auditor state (real GitHub Actions + live-telemetry.json + security-audit-report.json)
   const [liveTelemetry, setLiveTelemetry] = useState(null);
+  const [securityReport, setSecurityReport] = useState(null);
   const [githubRuns, setGithubRuns] = useState([]);
   const [monitorLoading, setMonitorLoading] = useState(false);
   const [monitorError, setMonitorError] = useState('');
@@ -166,8 +170,9 @@ export default function App() {
     setMonitorLoading(true);
     setMonitorError('');
     try {
-      const [telRes, runsRes] = await Promise.all([
+      const [telRes, secRes, runsRes] = await Promise.all([
         fetch(`./live-telemetry.json?t=${Date.now()}`).catch(() => null),
+        fetch(`./security-audit-report.json?t=${Date.now()}`).catch(() => null),
         fetch(`https://api.github.com/repos/${STUDIO_REPO}/actions/runs?per_page=8`, {
           headers: { Accept: 'application/vnd.github+json' },
         }).catch(() => null),
@@ -176,6 +181,9 @@ export default function App() {
         setLiveTelemetry(await telRes.json());
       } else {
         setMonitorError('Aún no se cargó live-telemetry.json remoto (se actualiza cada 6h vía GitHub Actions).');
+      }
+      if (secRes && secRes.ok) {
+        setSecurityReport(await secRes.json());
       }
       if (runsRes && runsRes.ok) {
         const data = await runsRes.json();
@@ -514,6 +522,15 @@ export default function App() {
                 <ShieldCheck size={13} /> Salud {liveTelemetry.health.overall}/100
               </button>
             )}
+            {securityReport?.summary && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('security')}
+                className="hidden items-center gap-1.5 rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1.5 text-xs font-black text-amber-300 hover:bg-amber-500/20 lg:inline-flex"
+              >
+                <Lock size={13} /> Sec {securityReport.summary.overallScore}%
+              </button>
+            )}
             <button
               type="button"
               onClick={exportBackupJson}
@@ -770,7 +787,18 @@ export default function App() {
           />
         )}
 
-        {/* ======================== TAB 3: CREADOR DE CONTENIDO 1→10 ======================== */}
+        {/* ======================== TAB 3: SEGURIDAD CONTRASTADA & PROGRAMAS ======================== */}
+        {activeTab === 'security' && (
+          <SecurityProgramsTab
+            report={securityReport}
+            loading={monitorLoading}
+            onRefresh={fetchLiveMonitorData}
+            copiedKey={copiedKey}
+            onCopy={copyText}
+          />
+        )}
+
+        {/* ======================== TAB 4: CREADOR DE CONTENIDO 1→10 ======================== */}
         {activeTab === 'content' && (
           <div className="space-y-6">
             <section className="rounded-2xl border border-lime-500/30 bg-zinc-900/70 p-5 space-y-4">

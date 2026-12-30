@@ -47,6 +47,35 @@ const MOCK_TELEMETRY = {
   alerts: [{ severity: 'warn', area: 'GEO/SEO', code: 'SEO-BLOG-SSG', message: 'Blog pendiente de deploy en crossbox.lat' }],
 };
 
+const MOCK_SECURITY_REPORT = {
+  generatedAtEcuador: '30/12/2026, 4:25 a. m.',
+  summary: {
+    overallScore: 56,
+    totalPassed: 10,
+    totalTests: 18,
+    grade: 'D',
+    falsePositivesCaughtCount: 2,
+    domains: [
+      {
+        id: 'csp-xss-xsleaks',
+        name: '2. CSP Real, XSS & Aislamiento XS-Leaks',
+        standard: 'OWASP ASVS V3',
+        score: 33,
+        passedCount: 1,
+        totalTests: 3,
+        contrastStatus: 'FALSE_POSITIVE_CAUGHT',
+        contrastNote: 'CONTRADICCIÓN DETECTADA: la prueba superficial (A) dio PASS pero el contraste profundo (B/C) descubrió brechas reales.',
+        tests: [{ id: 'D2-B', role: 'Test B', label: 'CSP sin unsafe-inline', passed: false, evidence: 'unsafe-inline=true' }],
+      },
+    ],
+  },
+  passes: [
+    { label: 'pass1-baseline', overallScore: 50, totalPassed: 9, totalTests: 18, grade: 'D', falsePositivesCaughtCount: 3, atEcuador: '30/12/2026', runner: 'local' },
+    { label: 'pass2-post-hardening', overallScore: 56, totalPassed: 10, totalTests: 18, grade: 'D', falsePositivesCaughtCount: 2, atEcuador: '30/12/2026', runner: 'local' },
+  ],
+  nextAutoPrompt: { title: 'Auto-Prompt Exacto para Subir de 56% → 100%', prompt: 'OLEADA 1 — DNS & Correo Corporativo' },
+};
+
 describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab UI', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -54,6 +83,9 @@ describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab U
     global.fetch = vi.fn((url) => {
       if (String(url).includes('live-telemetry.json')) {
         return Promise.resolve({ ok: true, json: () => Promise.resolve(MOCK_TELEMETRY) });
+      }
+      if (String(url).includes('security-audit-report.json')) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(MOCK_SECURITY_REPORT) });
       }
       if (String(url).includes('api.github.com')) {
         return Promise.resolve({
@@ -148,7 +180,14 @@ describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab U
     fireEvent.change(draftBox, { target: { value: 'En el mundo actual revoluciona tu sinergia.' } });
     expect(screen.getByText(/Nota: 0\/100 · FAIL/i)).toBeInTheDocument();
 
-    // Tab 3: Contenido 1→10 + Badge OSP en vivo
+    // Tab 3: Seguridad Contrastada & Programas
+    fireEvent.click(screen.getByRole('button', { name: /Seguridad & Prog/i }));
+    expect(screen.getByText(/SEGURIDAD REAL 56%/i)).toBeInTheDocument();
+    expect(screen.getByText(/FALSO POSITIVO DETECTADO/i)).toBeInTheDocument();
+    expect(screen.getByText(/PostHog for Startups/i)).toBeInTheDocument();
+    expect(screen.getByText(/aquasecurity\/trivy/i)).toBeInTheDocument();
+
+    // Tab 4: Contenido 1→10 + Badge OSP en vivo
     fireEvent.click(screen.getByRole('button', { name: /Contenido 1→10/i }));
     expect(screen.getByText(/Auditor Activo OSP \+ Promptfoo: 100\/100 \(PASS\)/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Tema Libre/i }));
@@ -169,5 +208,5 @@ describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab U
     expect(screen.getByText(/Battlecard de Competencia en Ecuador/i)).toBeInTheDocument();
 
     openSpy.mockRestore();
-  });
+  }, 15000);
 });
