@@ -25,6 +25,7 @@ import {
   RefreshCw,
   Search,
   Settings,
+  ShieldCheck,
   Sparkles,
   Target,
   Trash2,
@@ -62,11 +63,15 @@ import {
   scoreLeadIcp,
   triggerGithubWorkflowIfConfigured,
 } from './engine/studioEngine';
+import { auditContentPack } from './engine/auditEngine';
+import MonitorAuditTab from './components/MonitorAuditTab';
 
 const STORAGE_KEY = 'crossbox_growth_studio_state_v1';
+const STUDIO_REPO = 'lfarmas4/crossbox-growth-studio';
 
 const TABS = [
   { id: 'autopilot', label: '🤖 Autopilot', icon: Bot },
+  { id: 'monitor', label: '📡 Monitor Live', icon: ShieldCheck },
   { id: 'content', label: '✨ Contenido 1→10', icon: Sparkles },
   { id: 'crm', label: '👥 CRM & WA', icon: Users },
   { id: 'sales', label: '📖 Ventas & Obj.', icon: BookOpen },
@@ -120,6 +125,12 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [showSettings, setShowSettings] = useState(false);
 
+  // Live Monitoring & Active Auditor state (real GitHub Actions + live-telemetry.json)
+  const [liveTelemetry, setLiveTelemetry] = useState(null);
+  const [githubRuns, setGithubRuns] = useState([]);
+  const [monitorLoading, setMonitorLoading] = useState(false);
+  const [monitorError, setMonitorError] = useState('');
+
   // Content studio state
   const [contentMode, setContentMode] = useState('preset');
   const [presetSlug, setPresetSlug] = useState(SEO_GUIDE_PRESETS[0].slug);
@@ -151,6 +162,36 @@ export default function App() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* noop */ }
   }, [state]);
 
+  const fetchLiveMonitorData = async () => {
+    setMonitorLoading(true);
+    setMonitorError('');
+    try {
+      const [telRes, runsRes] = await Promise.all([
+        fetch(`./live-telemetry.json?t=${Date.now()}`).catch(() => null),
+        fetch(`https://api.github.com/repos/${STUDIO_REPO}/actions/runs?per_page=8`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        }).catch(() => null),
+      ]);
+      if (telRes && telRes.ok) {
+        setLiveTelemetry(await telRes.json());
+      } else {
+        setMonitorError('Aún no se cargó live-telemetry.json remoto (se actualiza cada 6h vía GitHub Actions).');
+      }
+      if (runsRes && runsRes.ok) {
+        const data = await runsRes.json();
+        setGithubRuns(Array.isArray(data?.workflow_runs) ? data.workflow_runs.slice(0, 8) : []);
+      }
+    } catch (err) {
+      setMonitorError(String(err?.message || err));
+    } finally {
+      setMonitorLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLiveMonitorData();
+  }, []);
+
   const kpis = useMemo(() => computeKpis(state.leads), [state.leads]);
   const gapImpact = useMemo(
     () => calculateGapSelling({ athletes, avgFeeUsd: avgFee, monthlyLost: lostPerMonth, currentSoftwareUsd: currSoftware }),
@@ -174,6 +215,29 @@ export default function App() {
       faq: preset.faq,
     });
   }, [contentMode, presetSlug, customTopic]);
+
+  const activeContentAudit = useMemo(
+    () => auditContentPack(activeContentPack),
+    [activeContentPack]
+  );
+
+  const handleDispatchCloudAudit = async () => {
+    if (!state.githubToken) {
+      window.open(`https://github.com/${STUDIO_REPO}/actions/workflows/autonomous-monitor-and-create.yml`, '_blank', 'noopener,noreferrer');
+      showNotice('Abriendo GitHub Actions del Monitor (o configura tu token en Config para dispararlo en 1 toque).');
+      return;
+    }
+    try {
+      await triggerGithubWorkflowIfConfigured({
+        githubToken: state.githubToken,
+        repo: STUDIO_REPO,
+        workflowFile: 'autonomous-monitor-and-create.yml',
+      });
+      showNotice('✅ Auditoría Cloud disparada en GitHub Actions. En ~30s refresca para ver el nuevo reporte.');
+    } catch (err) {
+      showNotice(`⚠️ Error disparando auditoría cloud: ${err.message}`);
+    }
+  };
 
   const copyText = async (key, text) => {
     try { await navigator.clipboard.writeText(text); } catch { /* noop */ }
@@ -441,6 +505,15 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2">
+            {liveTelemetry?.health && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('monitor')}
+                className="hidden items-center gap-1.5 rounded-lg border border-lime-500/35 bg-lime-500/10 px-2.5 py-1.5 text-xs font-black text-lime-300 hover:bg-lime-500/20 md:inline-flex"
+              >
+                <ShieldCheck size={13} /> Salud {liveTelemetry.health.overall}/100
+              </button>
+            )}
             <button
               type="button"
               onClick={exportBackupJson}
@@ -682,7 +755,22 @@ export default function App() {
           </div>
         )}
 
-        {/* ======================== TAB 2: CREADOR DE CONTENIDO 1→10 ======================== */}
+        {/* ======================== TAB 2: MONITOR & AUDITORÍA EN VIVO ======================== */}
+        {activeTab === 'monitor' && (
+          <MonitorAuditTab
+            telemetry={liveTelemetry}
+            githubRuns={githubRuns}
+            loading={monitorLoading}
+            error={monitorError}
+            onRefresh={fetchLiveMonitorData}
+            onDispatchCloudAudit={handleDispatchCloudAudit}
+            hasGithubToken={Boolean(state.githubToken)}
+            copiedKey={copiedKey}
+            onCopy={copyText}
+          />
+        )}
+
+        {/* ======================== TAB 3: CREADOR DE CONTENIDO 1→10 ======================== */}
         {activeTab === 'content' && (
           <div className="space-y-6">
             <section className="rounded-2xl border border-lime-500/30 bg-zinc-900/70 p-5 space-y-4">
@@ -715,6 +803,32 @@ export default function App() {
                   className="w-full rounded-xl border border-lime-400/40 bg-zinc-950 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
                 />
               )}
+
+              {/* Live OSP + Promptfoo Quality Gate Badge */}
+              <div className={`rounded-xl border p-3.5 text-xs ${activeContentAudit.verdict === 'PASS' ? 'border-lime-500/35 bg-lime-500/10' : 'border-amber-500/40 bg-amber-500/10'}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-black text-white">
+                    <ShieldCheck size={14} className={activeContentAudit.verdict === 'PASS' ? 'text-lime-400' : 'text-amber-400'} />
+                    Auditor Activo OSP + Promptfoo: {activeContentAudit.score}/100 ({activeContentAudit.verdict})
+                  </span>
+                  <span className="text-[11px] font-bold text-zinc-300">
+                    {activeContentAudit.passedCount}/{activeContentAudit.totalChecks} controles OK · {activeContentAudit.metrics.trackedUtmLinks} UTMs · Reel {activeContentAudit.metrics.reelWords}w
+                  </span>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {activeContentAudit.checks.map((c) => (
+                    <span
+                      key={c.code}
+                      className={`rounded px-2 py-0.5 text-[10px] font-black ${c.passed ? 'bg-lime-500/20 text-lime-200' : 'bg-red-500/25 text-red-200'}`}
+                    >
+                      {c.passed ? '✓' : '✗'} {c.code}
+                    </span>
+                  ))}
+                </div>
+                {activeContentAudit.fixes.length > 0 && (
+                  <p className="mt-2 text-[11px] text-amber-200">Mejora sugerida: {activeContentAudit.fixes.join(' · ')}</p>
+                )}
+              </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
                 <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">

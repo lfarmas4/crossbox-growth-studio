@@ -1,0 +1,30 @@
+# Promptfoo Quality Gate — CrossBox Ecuador Organic Content
+# Basado en promptfoo/promptfoo (MIT). Ejecutar opcionalmente: npx promptfoo eval
+description: "CrossBox Ecuador — OSP + Anti-AI-Slop + Precios Canónicos Quality Gate"
+
+prompts:
+  - "{{copy}}"
+
+providers:
+  - id: echo
+
+defaultTest:
+  assert:
+    - type: not-icontains
+      value: "en el mundo actual"
+    - type: not-icontains
+      value: "revoluciona tu"
+    - type: not-icontains
+      value: "sinergia"
+    - type: javascript
+      value: "output.includes('$25') || output.includes('$0') || output.includes('5 días')"
+    - type: javascript
+      value: "output.includes('crossbox.lat') || output.includes('?')"
+
+tests:
+  - description: "WhatsApp D0 Ecuador — Box en Excel/WhatsApp"
+    vars:
+      copy: "Hola Andrés, vi tu box en Cumbayá. Si aún llevan reservas y pagos por WhatsApp y Excel, con CrossBox desde $25 USD automatizas todo con 5 días gratis sin tarjeta. ¿Te paso un video de 90s?"
+  - description: "Post Orgánico Ecuador — Alternativa a Wodify"
+    vars:
+      copy: "En Ecuador pagar $199/mes en software extranjero no tiene sentido. CrossBox arranca en $25/$50/$100 USD sin cobros sorpresa: https://crossbox.lat/crossfit/precios?utm_source=linkedin&utm_medium=organic&utm_campaign=ecuador_wodify"

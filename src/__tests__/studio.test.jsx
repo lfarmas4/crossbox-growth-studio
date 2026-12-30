@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from '../App';
 import {
+  SEO_GUIDE_PRESETS,
   buildWhatsAppMessage,
   calculateGapSelling,
   evaluateAbSignificance,
@@ -9,14 +10,69 @@ import {
   normalizeCsvLeads,
   normalizeEcPhone,
 } from '../engine/studioEngine';
+import { auditContentPack, auditSingleDraft } from '../engine/auditEngine';
 
-describe('CrossBox Growth Studio — Standalone Engine & 6-Tab UI', () => {
+const MOCK_TELEMETRY = {
+  generatedAt: '2026-12-30T08:10:00.000Z',
+  generatedAtEcuador: '30/12/2026, 3:10 a. m.',
+  runner: 'github-actions-cron',
+  health: { overall: 91, status: 'HEALTHY', breakdown: { geoScore: 80, contentScore: 100, competitorCoveragePct: 100, freshnessPct: 100 } },
+  catalogQuality: { averageScore: 100, allPassed: true, items: [] },
+  geoSeo: {
+    score: 80,
+    verdict: 'PASS',
+    botsAllowed: ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
+    checks: [{ code: 'GEO-ROBOTS', label: 'Bots IA permitidos (4/4)', passed: true, detail: 'OK' }],
+  },
+  competitors: [
+    { id: 'wodify', name: 'Wodify', url: 'https://www.wodify.com/pricing', baselineUsd: '$99–$399/mes', status: 200, reachable: true, ms: 320, sha: 'abc123def456', priceSignals: ['$100'], changedSinceLastRun: false },
+  ],
+  dailyCreation: {
+    dateUtc: '2026-12-30',
+    sourcePresetTitle: 'Guía 2026 Ecuador',
+    audit: {
+      score: 100,
+      verdict: 'PASS',
+      checks: [{ code: 'OSP-WIIFM', label: 'Hook concreto', passed: true }],
+      metrics: { reelWords: 80 },
+    },
+    pack: { reelScript: 'HOOK: Box Ecuador', linkedinPost: 'Post Ecuador $25' },
+  },
+  alerts: [{ severity: 'warn', area: 'GEO/SEO', code: 'SEO-BLOG-SSG', message: 'Blog pendiente de deploy en crossbox.lat' }],
+};
+
+describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab UI', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.clearAllMocks();
+    global.fetch = vi.fn((url) => {
+      if (String(url).includes('live-telemetry.json')) {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(MOCK_TELEMETRY) });
+      }
+      if (String(url).includes('api.github.com')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              workflow_runs: [
+                {
+                  id: 999,
+                  name: 'Autonomous Monitor, Audit & Daily Content Factory ($0/mes)',
+                  event: 'schedule',
+                  status: 'completed',
+                  conclusion: 'success',
+                  created_at: '2026-12-30T08:10:00Z',
+                  html_url: 'https://github.com/lfarmas4/crossbox-growth-studio/actions/runs/999',
+                },
+              ],
+            }),
+        });
+      }
+      return Promise.resolve({ ok: false, status: 404 });
+    });
   });
 
-  it('normaliza teléfonos Ecuador, importa CSV deduplicado y genera 10 piezas desde tema libre', () => {
+  it('normaliza teléfonos Ecuador, importa CSV deduplicado y todos los presets SEO pasan OSP con 100/100', () => {
     expect(normalizeEcPhone('099 351 8412')).toBe('+593993518412');
     const csv = 'title,city,phone,website\nBox Quito,Quito,0991112233,https://app.wodify.com/q\nBox Quito Dup,Quito,+593991112233,\n';
     const leads = normalizeCsvLeads(csv);
@@ -24,11 +80,21 @@ describe('CrossBox Growth Studio — Standalone Engine & 6-Tab UI', () => {
     expect(leads[0].software).toBe('wodify');
     expect(buildWhatsAppMessage(leads[0], 'D0')).toContain('WODIFY');
 
-    const pack = generate10OrganicAssets({ topic: 'HYROX Quito 2026' });
-    expect(pack.carouselSlides).toHaveLength(6);
-    expect(pack.xThread).toHaveLength(3);
-    expect(pack.stories).toHaveLength(2);
-    expect(pack.reelScript).toContain('HYROX Quito 2026');
+    for (const preset of SEO_GUIDE_PRESETS) {
+      const pack = generate10OrganicAssets({
+        topic: preset.title,
+        summary: preset.summary,
+        targetPath: preset.path,
+        bullets: preset.bullets,
+        faq: preset.faq,
+      });
+      const audit = auditContentPack(pack);
+      expect(audit.score, `Preset ${preset.slug} failed: ${audit.fixes.join(', ')}`).toBe(100);
+      expect(audit.verdict).toBe('PASS');
+    }
+
+    const sloppy = auditSingleDraft({ channel: 'whatsapp', text: 'En el mundo actual revoluciona tu sinergia.' });
+    expect(sloppy.verdict).toBe('FAIL');
   });
 
   it('calcula SPIN/Gap Selling y significancia A/B Z-test correctamente', () => {
@@ -43,7 +109,7 @@ describe('CrossBox Growth Studio — Standalone Engine & 6-Tab UI', () => {
     expect(sig.winner).toBe('Variante B');
   });
 
-  it('opera los botones 1-toque, cola de aprobación, Kill-Switch y navega por las 6 pestañas', () => {
+  it('opera Autopilot, Monitor Live (telemetría + auditor borrador + MCP), Contenido con badge OSP y resto de pestañas', async () => {
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     render(<App />);
 
@@ -52,34 +118,45 @@ describe('CrossBox Growth Studio — Standalone Engine & 6-Tab UI', () => {
     fireEvent.click(screen.getByRole('button', { name: /Cola 15 WhatsApps Hoy/i }));
     expect(screen.getByText(/4 pendientes/i)).toBeInTheDocument();
 
-    // Aprobar primera tarjeta WhatsApp
     fireEvent.click(screen.getAllByRole('button', { name: /Aprobar/i })[0]);
     expect(openSpy).toHaveBeenCalledWith(expect.stringContaining('https://wa.me/'), '_blank', 'noopener,noreferrer');
 
-    // Kill-Switch deshabilita botones
+    // Kill-Switch
     fireEvent.click(screen.getByRole('button', { name: /Pausa Global/i }));
     expect(screen.getByRole('button', { name: /Cazar Boxes EC/i })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: /Reanudar Autopilot/i }));
 
-    // Tab 2: Creador de Contenido Tema Libre
+    // Tab 2: Monitor Live & Auditoría Activa
+    fireEvent.click(screen.getByRole('button', { name: /Monitor Live/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/SALUD 91\/100 · HEALTHY/i)).toBeInTheDocument();
+    });
+    expect(screen.getByText(/Blog pendiente de deploy en crossbox\.lat/i)).toBeInTheDocument();
+    expect(screen.getByText(/Autonomous Monitor, Audit & Daily Content Factory/i)).toBeInTheDocument();
+    expect(screen.getByText(/osp-marketing-tools/i)).toBeInTheDocument();
+
+    // Auditor interactivo detecta cliché IA en tiempo real
+    const draftBox = screen.getByLabelText(/Texto para auditar con OSP/i);
+    fireEvent.change(draftBox, { target: { value: 'En el mundo actual revoluciona tu sinergia.' } });
+    expect(screen.getByText(/Nota: 0\/100 · FAIL/i)).toBeInTheDocument();
+
+    // Tab 3: Contenido 1→10 + Badge OSP en vivo
     fireEvent.click(screen.getByRole('button', { name: /Contenido 1→10/i }));
+    expect(screen.getByText(/Auditor Activo OSP \+ Promptfoo: 100\/100 \(PASS\)/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Tema Libre/i }));
     fireEvent.change(screen.getByPlaceholderText(/Escribe un tema/i), { target: { value: 'Retencion CrossFit Cuenca' } });
     expect(screen.getByText(/SLIDE 1 \(PORTADA\): Retencion CrossFit Cuenca/i)).toBeInTheDocument();
 
-    // Tab 3: CRM & WhatsApp
+    // Tabs 4, 5, 6, 7
     fireEvent.click(screen.getByRole('button', { name: /CRM & WA/i }));
     expect(screen.getByText(/Box Cumbayá Athletics/i)).toBeInTheDocument();
 
-    // Tab 4: Ventas & Objeciones
     fireEvent.click(screen.getByRole('button', { name: /Ventas & Obj/i }));
     expect(screen.getByText(/Calculadora SPIN/i)).toBeInTheDocument();
 
-    // Tab 5: Embudos & QR
     fireEvent.click(screen.getByRole('button', { name: /Embudos & QR/i }));
     expect(document.querySelector('svg')).toBeTruthy();
 
-    // Tab 6: Competencia & GEO
     fireEvent.click(screen.getByRole('button', { name: /Comp\. & GEO/i }));
     expect(screen.getByText(/Battlecard de Competencia en Ecuador/i)).toBeInTheDocument();
 

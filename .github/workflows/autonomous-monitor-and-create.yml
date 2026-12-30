@@ -1,0 +1,50 @@
+name: Autonomous Monitor, Audit & Daily Content Factory ($0/mes)
+
+on:
+  schedule:
+    # Corre automáticamente cada 6 horas (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  monitor-audit-and-publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - name: Run Live GEO/SEO, Competitor Watch & OSP/Promptfoo Quality Gate
+        run: node scripts/live-monitor-and-audit.mjs
+      - name: Run Unit & Audit Quality Gate Tests
+        run: npm test
+      - name: Commit updated live-telemetry.json (audit trail)
+        run: |
+          git config user.name "crossbox-growth-auditor[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet public/live-telemetry.json; then
+            git add public/live-telemetry.json
+            git commit -m "chore(monitor): update live telemetry, competitor watch & daily OSP audit [skip ci]"
+            git push
+          fi
+      - name: Build Growth Studio with fresh live telemetry
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+      - id: deployment
+        uses: actions/deploy-pages@v4

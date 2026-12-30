@@ -1,0 +1,376 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-30T08:12:40.997Z",
+  "generatedAtEcuador": "30/12/2026, 3:12:40 a. m.",
+  "runner": "local-auditor-cli",
+  "runId": null,
+  "health": {
+    "overall": 86,
+    "status": "HEALTHY",
+    "breakdown": {
+      "geoScore": 60,
+      "contentScore": 100,
+      "competitorCoveragePct": 100,
+      "freshnessPct": 100
+    }
+  },
+  "geoSeo": {
+    "score": 60,
+    "verdict": "WARN",
+    "botsAllowed": [
+      "GPTBot",
+      "ClaudeBot",
+      "PerplexityBot",
+      "Google-Extended"
+    ],
+    "sitemapUrls": 44,
+    "checks": [
+      {
+        "code": "GEO-ROBOTS",
+        "label": "Bots IA permitidos en robots.txt (4/4)",
+        "passed": true,
+        "weight": 20,
+        "detail": "GPTBot, ClaudeBot, PerplexityBot, Google-Extended"
+      },
+      {
+        "code": "GEO-LLMS",
+        "label": "llms.txt publicado con precios $25 USD y foco Ecuador",
+        "passed": true,
+        "weight": 25,
+        "detail": "6862 bytes"
+      },
+      {
+        "code": "SEO-SITEMAP",
+        "label": "sitemap.xml válido (44 URLs, blog incluido: No)",
+        "passed": false,
+        "weight": 20,
+        "detail": "44 URLs"
+      },
+      {
+        "code": "HTTP-200",
+        "label": "Todas las rutas comerciales responden HTTP 200",
+        "passed": true,
+        "weight": 15,
+        "detail": "5/5 OK"
+      },
+      {
+        "code": "SEO-BLOG-SSG",
+        "label": "Blog SEO estático desplegado en producción (/crossfit/blog con <title>/canonical propio)",
+        "passed": false,
+        "weight": 20,
+        "detail": "Aún sirve shell SPA (falta merge a main + deploy crossbox.lat)"
+      }
+    ],
+    "robotsBytes": 7314,
+    "llmsBytes": 6865,
+    "sitemapBytes": 5169,
+    "pages": [
+      {
+        "url": "https://crossbox.lat/",
+        "status": 200,
+        "ms": 229,
+        "bytes": 47999,
+        "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
+        "hasSeoTitle": true,
+        "error": null
+      },
+      {
+        "url": "https://crossbox.lat/crossfit",
+        "status": 200,
+        "ms": 289,
+        "bytes": 43584,
+        "title": "CrossBox para CrossFit en Ecuador y Latinoamérica",
+        "hasSeoTitle": true,
+        "error": null
+      },
+      {
+        "url": "https://crossbox.lat/crossfit/precios",
+        "status": 200,
+        "ms": 288,
+        "bytes": 53439,
+        "title": "Precios de software para boxes y gimnasios en Ecuador (USD) | CrossBox",
+        "hasSeoTitle": true,
+        "error": null
+      },
+      {
+        "url": "https://crossbox.lat/crossfit/blog",
+        "status": 200,
+        "ms": 276,
+        "bytes": 39686,
+        "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
+        "hasSeoTitle": false,
+        "error": null
+      },
+      {
+        "url": "https://crossbox.lat/crecer",
+        "status": 200,
+        "ms": 274,
+        "bytes": 39686,
+        "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
+        "hasSeoTitle": true,
+        "error": null
+      }
+    ]
+  },
+  "competitors": [
+    {
+      "id": "wodify",
+      "name": "Wodify",
+      "url": "https://www.wodify.com/pricing",
+      "baselineUsd": "$99–$399/mes",
+      "status": 200,
+      "reachable": true,
+      "ms": 121,
+      "title": "All-in-one Gym Management Software Pricing &amp; Plans - Wodify",
+      "priceSignals": [
+        "$100"
+      ],
+      "sha": "131909104f52",
+      "changedSinceLastRun": false,
+      "error": null
+    },
+    {
+      "id": "boxmagic",
+      "name": "BoxMagic",
+      "url": "https://www.boxmagic.cl/",
+      "baselineUsd": "~$40–$90/mes",
+      "status": 200,
+      "reachable": true,
+      "ms": 261,
+      "title": "Boxmagic - Portal de autenticación",
+      "priceSignals": [],
+      "sha": "65d5cae98d38",
+      "changedSinceLastRun": false,
+      "error": null
+    },
+    {
+      "id": "crosshero",
+      "name": "CrossHero",
+      "url": "https://crosshero.com/",
+      "baselineUsd": "€35–€120/mes",
+      "status": 200,
+      "reachable": true,
+      "ms": 603,
+      "title": "CrossHero · Software para gimnasios y centros deportivos",
+      "priceSignals": [],
+      "sha": "ccb655804cb1",
+      "changedSinceLastRun": true,
+      "error": null
+    },
+    {
+      "id": "aimharder",
+      "name": "AimHarder",
+      "url": "https://aimharder.com/",
+      "baselineUsd": "€45–€90/mes",
+      "status": 200,
+      "reachable": true,
+      "ms": 656,
+      "title": "Software todo-en-uno para tu centro deportivo | AimHarder",
+      "priceSignals": [],
+      "sha": "9031580a81ca",
+      "changedSinceLastRun": false,
+      "error": null
+    },
+    {
+      "id": "fitco",
+      "name": "Fitco",
+      "url": "https://www.fitcoapp.net/",
+      "baselineUsd": "$69–$199/mes",
+      "status": 200,
+      "reachable": true,
+      "ms": 336,
+      "title": "",
+      "priceSignals": [],
+      "sha": "05d0d774e9f2",
+      "changedSinceLastRun": false,
+      "error": null
+    },
+    {
+      "id": "fichafit",
+      "name": "Ficha Fit",
+      "url": "https://fichafit.com/",
+      "baselineUsd": "Variable / CRM genérico",
+      "status": 200,
+      "reachable": true,
+      "ms": 160,
+      "title": "Sistema de reservas y clases para centros | Ficha Fit",
+      "priceSignals": [],
+      "sha": "c68907d909ed",
+      "changedSinceLastRun": false,
+      "error": null
+    }
+  ],
+  "dailyCreation": {
+    "dateUtc": "2026-12-30",
+    "sourcePresetSlug": "ecuador-guia",
+    "sourcePresetTitle": "Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador",
+    "trendSpotlight": {
+      "id": "TR-05",
+      "trend": "Retención de socios nuevos durante los primeros 90 días",
+      "intent": "MoFu",
+      "hook": "El 60% de atletas abandona antes del mes 3: cómo el Coliseo de PRs y las rachas frenan esa fuga.",
+      "cta": "/crossfit/precios"
+    },
+    "audit": {
+      "score": 100,
+      "verdict": "PASS",
+      "threshold": 80,
+      "passedCount": 6,
+      "totalChecks": 6,
+      "checks": [
+        {
+          "code": "OSP-WIIFM",
+          "label": "Hook con beneficio/dolor concreto",
+          "passed": true,
+          "weight": 18,
+          "fix": null
+        },
+        {
+          "code": "OSP-CLRTY",
+          "label": "Lenguaje humano (0 frases cliché IA)",
+          "passed": true,
+          "weight": 18,
+          "fix": null
+        },
+        {
+          "code": "OSP-FACT",
+          "label": "Precios canónicos CrossBox ($25/$50/$100 o /crecer $0)",
+          "passed": true,
+          "weight": 18,
+          "fix": null
+        },
+        {
+          "code": "PF-CTA-UTM",
+          "label": "Links crossbox.lat con utm_source/medium/campaign",
+          "passed": true,
+          "weight": 16,
+          "fix": null
+        },
+        {
+          "code": "OSP-FLOW",
+          "label": "Formato multicanal válido (6 slides, 3 tweets ≤300c, 2 stories, Reel 25–180w)",
+          "passed": true,
+          "weight": 15,
+          "fix": null
+        },
+        {
+          "code": "EC-LOCAL",
+          "label": "Contextualizado para Ecuador (USD / ciudades / realidad local)",
+          "passed": true,
+          "weight": 15,
+          "fix": null
+        }
+      ],
+      "fixes": [],
+      "metrics": {
+        "reelWords": 83,
+        "slidesCount": 6,
+        "xThreadCount": 3,
+        "maxTweetLen": 253,
+        "storiesCount": 2,
+        "trackedUtmLinks": 6
+      }
+    },
+    "pack": {
+      "topic": "Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador",
+      "reelScript": "HOOK (0–3s): Si administras un box de CrossFit en Ecuador, tienes que ver esto sobre \"Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador\".\n\nDESARROLLO (3–25s):\n1) Tu software nunca debe superar el 1–2% de tu facturación mensual en USD\n2) Exige compatibilidad real con transferencias locales, abonos y factura con RUC\n3) Prioriza retención (rachas, Coliseo PRs, nutrición IA) por encima de un simple calendario\n\nCTA (25–35s): Comenta \"BOX\" o entra a https://crossbox.lat/crecer?utm_source=tiktok&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p y activa 1 módulo GRATIS ($0).",
+      "carouselSlides": [
+        "SLIDE 1 (PORTADA): Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador — Guía real en USD para Ecuador",
+        "SLIDE 2 (DOLOR): Los 7 criterios financieros y operativos para dueños de boxes en Quito, Guayaquil, Cuenca y todo el país.",
+        "SLIDE 3 (CLAVE 1): Tu software nunca debe superar el 1–2% de tu facturación mensual en USD",
+        "SLIDE 4 (CLAVE 2): Exige compatibilidad real con transferencias locales, abonos y factura con RUC",
+        "SLIDE 5 (FAQ): ¿Cuánto debería invertir un box de 60–100 atletas? → Entre $25 y $50 USD/mes para lograr punto de equilibrio reteniendo un solo atleta extra.",
+        "SLIDE 6 (CTA): Guarda este post y empieza hoy en $0 → https://crossbox.lat/crossfit/guias/software-box-crossfit-ecuador?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p"
+      ],
+      "linkedinPost": "Hablando con dueños de boxes en Quito, Guayaquil y Cuenca, este tema sale todas las semanas: Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador.\n\nLos 7 criterios financieros y operativos para dueños de boxes en Quito, Guayaquil, Cuenca y todo el país.\n\n3 claves concretas en USD:\n→ Tu software nunca debe superar el 1–2% de tu facturación mensual en USD\n→ Exige compatibilidad real con transferencias locales, abonos y factura con RUC\n→ Prioriza retención (rachas, Coliseo PRs, nutrición IA) por encima de un simple calendario\n\nRevisa el análisis completo y la plantilla financiera Excel gratuita aquí:\nhttps://crossbox.lat/crossfit/guias/software-box-crossfit-ecuador?utm_source=linkedin&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p\n\n#CrossFitEcuador #SaaSEcuador #EmprendimientoEcuador",
+      "xThread": [
+        "1/3 Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador\n\nLos 7 criterios financieros y operativos para dueños de boxes en Quito, Guayaquil, Cuenca y todo el país.\n\nHilo rápido con números reales en USD para Ecuador 👇",
+        "2/3 Lo que más impacta tu caja:\n• Tu software nunca debe superar el 1–2% de tu facturación mensual en USD\n• Exige compatibilidad real con transferencias locales, abonos y factura con RUC",
+        "3/3 Guía completa + calculadora gratuita USD:\nhttps://crossbox.lat/crossfit/guias/software-box-crossfit-ecuador?utm_source=x&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p\n\nO activa un módulo gratis en crossbox.lat/crecer"
+      ],
+      "stories": [
+        "STORY 1 (Encuesta IG): ¿Cómo controlas hoy los pagos y reservas en tu box? [Excel + WhatsApp] / [Software pagado] → https://crossbox.lat/crossfit/calculadora?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p",
+        "STORY 2 (CTA /crecer): Activa GRATIS ($0) Boletos QR para tu competencia o Tienda NEXO → https://crossbox.lat/crecer?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p"
+      ]
+    }
+  },
+  "catalogQuality": {
+    "averageScore": 100,
+    "allPassed": true,
+    "items": [
+      {
+        "slug": "wodify",
+        "title": "CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año)",
+        "score": 100,
+        "verdict": "PASS",
+        "fixes": []
+      },
+      {
+        "slug": "boxmagic",
+        "title": "CrossBox vs BoxMagic para Boxes Funcionales en Ecuador",
+        "score": 100,
+        "verdict": "PASS",
+        "fixes": []
+      },
+      {
+        "slug": "crosshero",
+        "title": "CrossBox vs CrossHero: Finanzas Reales y Multi-Sede en Ecuador",
+        "score": 100,
+        "verdict": "PASS",
+        "fixes": []
+      },
+      {
+        "slug": "excel-whatsapp",
+        "title": "Cómo Dejar de Administrar tu Box con Excel y WhatsApp",
+        "score": 100,
+        "verdict": "PASS",
+        "fixes": []
+      },
+      {
+        "slug": "ecuador-guia",
+        "title": "Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador",
+        "score": 100,
+        "verdict": "PASS",
+        "fixes": []
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "severity": "warn",
+      "area": "GEO/SEO",
+      "code": "SEO-SITEMAP",
+      "message": "sitemap.xml válido (44 URLs, blog incluido: No) — 44 URLs"
+    },
+    {
+      "severity": "warn",
+      "area": "GEO/SEO",
+      "code": "SEO-BLOG-SSG",
+      "message": "Blog SEO estático desplegado en producción (/crossfit/blog con <title>/canonical propio) — Aún sirve shell SPA (falta merge a main + deploy crossbox.lat)"
+    },
+    {
+      "severity": "info",
+      "area": "Competencia",
+      "code": "DIFF",
+      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash ccb655804cb1)."
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-30T08:12:40.997Z",
+      "overall": 86,
+      "geoScore": 60,
+      "contentScore": 100,
+      "competitorsReachable": 6,
+      "runner": "local-auditor-cli"
+    },
+    {
+      "at": "2026-12-30T08:10:49.091Z",
+      "overall": 84,
+      "geoScore": 60,
+      "contentScore": 93,
+      "competitorsReachable": 6,
+      "runner": "local-auditor-cli"
+    }
+  ]
+}
