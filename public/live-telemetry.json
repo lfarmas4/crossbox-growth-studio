@@ -1,114 +1,210 @@
 {
-  "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T08:14:30.536Z",
-  "generatedAtEcuador": "30/12/2026, 3:14:30 a. m.",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-30T09:13:50.010Z",
+  "generatedAtEcuador": "30/12/2026, 4:13:50 a. m.",
   "runner": "github-actions-cron",
-  "runId": "52709745111",
+  "runId": "52718925295",
   "health": {
-    "overall": 86,
+    "overall": 100,
     "status": "HEALTHY",
     "breakdown": {
-      "geoScore": 60,
+      "geoScore": 100,
+      "techScore": 100,
       "contentScore": 100,
       "competitorCoveragePct": 100,
       "freshnessPct": 100
     }
   },
   "geoSeo": {
-    "score": 60,
-    "verdict": "WARN",
+    "score": 100,
+    "verdict": "PASS",
     "botsAllowed": [
       "GPTBot",
       "ClaudeBot",
       "PerplexityBot",
       "Google-Extended"
     ],
-    "sitemapUrls": 44,
+    "sitemapUrls": 51,
     "checks": [
       {
         "code": "GEO-ROBOTS",
         "label": "Bots IA permitidos en robots.txt (4/4)",
         "passed": true,
-        "weight": 20,
+        "weight": 15,
         "detail": "GPTBot, ClaudeBot, PerplexityBot, Google-Extended"
       },
       {
-        "code": "GEO-LLMS",
-        "label": "llms.txt publicado con precios $25 USD y foco Ecuador",
+        "code": "GEO-LLMS-SPEC",
+        "label": "llms.txt cumple spec oficial llmstxt.org (# H1 + > resumen + $25 + Ecuador + /crossfit/blog)",
         "passed": true,
-        "weight": 25,
-        "detail": "6862 bytes"
+        "weight": 20,
+        "detail": "H1=OK, blockquote=OK, 7705B"
       },
       {
         "code": "SEO-SITEMAP",
-        "label": "sitemap.xml válido (44 URLs, blog incluido: No)",
-        "passed": false,
-        "weight": 20,
-        "detail": "44 URLs"
-      },
-      {
-        "code": "HTTP-200",
-        "label": "Todas las rutas comerciales responden HTTP 200",
+        "label": "sitemap.xml incluye /crossfit/blog y /crecer (51 URLs)",
         "passed": true,
-        "weight": 15,
-        "detail": "5/5 OK"
+        "weight": 20,
+        "detail": "blog=Sí, crecer=Sí"
       },
       {
         "code": "SEO-BLOG-SSG",
-        "label": "Blog SEO estático desplegado en producción (/crossfit/blog con <title>/canonical propio)",
-        "passed": false,
+        "label": "Blog SEO estático activo (/crossfit/blog con <title>, canonical y JSON-LD)",
+        "passed": true,
+        "weight": 25,
+        "detail": "HTML estático SEO activo"
+      },
+      {
+        "code": "SEO-CRECER-SSG",
+        "label": "Embudo /crecer con HTML SEO propio (<title>, canonical y JSON-LD)",
+        "passed": true,
         "weight": 20,
-        "detail": "Aún sirve shell SPA (falta merge a main + deploy crossbox.lat)"
+        "detail": "HTML estático SEO activo"
       }
     ],
-    "robotsBytes": 7314,
-    "llmsBytes": 6865,
-    "sitemapBytes": 5169,
+    "robotsBytes": 7424,
+    "llmsBytes": 7708,
+    "sitemapBytes": 5973,
     "pages": [
       {
         "url": "https://crossbox.lat/",
         "status": 200,
-        "ms": 368,
-        "bytes": 47999,
+        "ms": 337,
+        "bytes": 48058,
         "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
+        "canonical": "https://crossbox.lat/",
         "hasSeoTitle": true,
+        "ldJsonCount": 3,
+        "ogTitle": true,
+        "ogImage": true,
+        "twitterCardName": true,
+        "hsts": true,
+        "xcto": true,
+        "csp": true,
         "error": null
       },
       {
         "url": "https://crossbox.lat/crossfit",
         "status": 200,
-        "ms": 433,
-        "bytes": 43584,
+        "ms": 257,
+        "bytes": 43643,
         "title": "CrossBox para CrossFit en Ecuador y Latinoamérica",
+        "canonical": "https://crossbox.lat/crossfit",
         "hasSeoTitle": true,
+        "ldJsonCount": 1,
+        "ogTitle": true,
+        "ogImage": true,
+        "twitterCardName": true,
+        "hsts": true,
+        "xcto": true,
+        "csp": true,
         "error": null
       },
       {
         "url": "https://crossbox.lat/crossfit/precios",
         "status": 200,
-        "ms": 407,
-        "bytes": 53439,
+        "ms": 334,
+        "bytes": 53498,
         "title": "Precios de software para boxes y gimnasios en Ecuador (USD) | CrossBox",
+        "canonical": "https://crossbox.lat/crossfit/precios",
         "hasSeoTitle": true,
+        "ldJsonCount": 1,
+        "ogTitle": true,
+        "ogImage": true,
+        "twitterCardName": true,
+        "hsts": true,
+        "xcto": true,
+        "csp": true,
         "error": null
       },
       {
         "url": "https://crossbox.lat/crossfit/blog",
         "status": 200,
-        "ms": 421,
-        "bytes": 39686,
-        "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
-        "hasSeoTitle": false,
+        "ms": 374,
+        "bytes": 45732,
+        "title": "Blog y Comparativas de Software para Boxes en Ecuador | CrossBox",
+        "canonical": "https://crossbox.lat/crossfit/blog",
+        "hasSeoTitle": true,
+        "ldJsonCount": 1,
+        "ogTitle": true,
+        "ogImage": true,
+        "twitterCardName": true,
+        "hsts": true,
+        "xcto": true,
+        "csp": true,
         "error": null
       },
       {
         "url": "https://crossbox.lat/crecer",
         "status": 200,
-        "ms": 420,
-        "bytes": 39686,
-        "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
+        "ms": 297,
+        "bytes": 44711,
+        "title": "Activa 1 módulo gratis para tu box o competencia en Ecuador | CrossBox",
+        "canonical": "https://crossbox.lat/crecer",
         "hasSeoTitle": true,
+        "ldJsonCount": 1,
+        "ogTitle": true,
+        "ogImage": true,
+        "twitterCardName": true,
+        "hsts": true,
+        "xcto": true,
+        "csp": true,
         "error": null
+      }
+    ]
+  },
+  "technicalBenchmarks": {
+    "score": 100,
+    "verdict": "PASS",
+    "medianTtfbMs": 334,
+    "checks": [
+      {
+        "code": "SCHEMA-JSONLD",
+        "standard": "Schema.org / Google Search Central",
+        "label": "JSON-LD estructurado en rutas clave (5/5)",
+        "passed": true,
+        "weight": 20,
+        "detail": "5/5 rutas con @context schema.org"
+      },
+      {
+        "code": "SOCIAL-OG",
+        "standard": "OpenGraph Protocol (WhatsApp/LinkedIn/IG)",
+        "label": "OpenGraph og:title + og:image (5/5)",
+        "passed": true,
+        "weight": 15,
+        "detail": "5/5 rutas listas para preview social"
+      },
+      {
+        "code": "SOCIAL-TWITTER",
+        "standard": "X / Twitter Cards Spec",
+        "label": "Meta name=\"twitter:card\" estándar (5/5)",
+        "passed": true,
+        "weight": 15,
+        "detail": "summary_large_image estándar OK"
+      },
+      {
+        "code": "CWV-TTFB",
+        "standard": "web.dev Core Web Vitals (Good <800ms)",
+        "label": "Latencia mediana TTFB (334ms < 800ms)",
+        "passed": true,
+        "weight": 15,
+        "detail": "Mediana 334ms en 5 páginas"
+      },
+      {
+        "code": "SEC-OWASP",
+        "standard": "OWASP Secure Headers (HSTS + nosniff + CSP)",
+        "label": "Cabeceras de seguridad OWASP activas en producción",
+        "passed": true,
+        "weight": 15,
+        "detail": "HSTS + X-Content-Type-Options + CSP OK"
+      },
+      {
+        "code": "LINKS-EXCEL",
+        "standard": "Lychee Link Integrity (.xlsx Lead Magnet)",
+        "label": "Lead Magnet Excel vivo en crossbox.lat/recursos/...xlsx",
+        "passed": true,
+        "weight": 20,
+        "detail": "HTTP 200 · 12608 bytes"
       }
     ]
   },
@@ -120,7 +216,7 @@
       "baselineUsd": "$99–$399/mes",
       "status": 200,
       "reachable": true,
-      "ms": 130,
+      "ms": 200,
       "title": "All-in-one Gym Management Software Pricing &amp; Plans - Wodify",
       "priceSignals": [
         "$100"
@@ -136,7 +232,7 @@
       "baselineUsd": "~$40–$90/mes",
       "status": 200,
       "reachable": true,
-      "ms": 387,
+      "ms": 474,
       "title": "Boxmagic - Portal de autenticación",
       "priceSignals": [],
       "sha": "65d5cae98d38",
@@ -150,13 +246,13 @@
       "baselineUsd": "€35–€120/mes",
       "status": 200,
       "reachable": true,
-      "ms": 414,
+      "ms": 612,
       "title": "CrossHero · Gym and studio management software",
       "priceSignals": [
         "€35",
         "€18,42"
       ],
-      "sha": "8f88b7062b6f",
+      "sha": "b74121a88177",
       "changedSinceLastRun": true,
       "error": null
     },
@@ -167,7 +263,7 @@
       "baselineUsd": "€45–€90/mes",
       "status": 200,
       "reachable": true,
-      "ms": 321,
+      "ms": 561,
       "title": "Software todo-en-uno para tu centro deportivo | AimHarder",
       "priceSignals": [],
       "sha": "9031580a81ca",
@@ -181,7 +277,7 @@
       "baselineUsd": "$69–$199/mes",
       "status": 200,
       "reachable": true,
-      "ms": 298,
+      "ms": 450,
       "title": "",
       "priceSignals": [],
       "sha": "05d0d774e9f2",
@@ -195,7 +291,7 @@
       "baselineUsd": "Variable / CRM genérico",
       "status": 200,
       "reachable": true,
-      "ms": 286,
+      "ms": 300,
       "title": "Sistema de reservas y clases para centros | Ficha Fit",
       "priceSignals": [],
       "sha": "c68907d909ed",
@@ -287,7 +383,7 @@
       ],
       "linkedinPost": "Hablando con dueños de boxes en Quito, Guayaquil y Cuenca, este tema sale todas las semanas: Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador.\n\nLos 7 criterios financieros y operativos para dueños de boxes en Quito, Guayaquil, Cuenca y todo el país.\n\n3 claves concretas en USD:\n→ Tu software nunca debe superar el 1–2% de tu facturación mensual en USD\n→ Exige compatibilidad real con transferencias locales, abonos y factura con RUC\n→ Prioriza retención (rachas, Coliseo PRs, nutrición IA) por encima de un simple calendario\n\nRevisa el análisis completo y la plantilla financiera Excel gratuita aquí:\nhttps://crossbox.lat/crossfit/guias/software-box-crossfit-ecuador?utm_source=linkedin&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p\n\n#CrossFitEcuador #SaaSEcuador #EmprendimientoEcuador",
       "xThread": [
-        "1/3 Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador\n\nLos 7 criterios financieros y operativos para dueños de boxes en Quito, Guayaquil, Cuenca y todo el país.\n\nHilo rápido con números reales en USD para Ecuador 👇",
+        "1/3 Guía 2026: Cómo Elegir Software para un Box de CrossFit en Ecuador\n\nLos 7 criterios financieros y operativos para dueños de boxes en Quito, Guayaquil, Cuenca y todo el país.\n\nNúmeros reales en USD para Ecuador 👇",
         "2/3 Lo que más impacta tu caja:\n• Tu software nunca debe superar el 1–2% de tu facturación mensual en USD\n• Exige compatibilidad real con transferencias locales, abonos y factura con RUC",
         "3/3 Guía completa + calculadora gratuita USD:\nhttps://crossbox.lat/crossfit/guias/software-box-crossfit-ecuador?utm_source=x&utm_medium=organic_social&utm_campaign=studio_guia-2026-como-elegir-software-p\n\nO activa un módulo gratis en crossbox.lat/crecer"
       ],
@@ -340,25 +436,22 @@
   },
   "alerts": [
     {
-      "severity": "warn",
-      "area": "GEO/SEO",
-      "code": "SEO-SITEMAP",
-      "message": "sitemap.xml válido (44 URLs, blog incluido: No) — 44 URLs"
-    },
-    {
-      "severity": "warn",
-      "area": "GEO/SEO",
-      "code": "SEO-BLOG-SSG",
-      "message": "Blog SEO estático desplegado en producción (/crossfit/blog con <title>/canonical propio) — Aún sirve shell SPA (falta merge a main + deploy crossbox.lat)"
-    },
-    {
       "severity": "info",
       "area": "Competencia",
       "code": "DIFF",
-      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash 8f88b7062b6f)."
+      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash b74121a88177)."
     }
   ],
   "history": [
+    {
+      "at": "2026-12-30T09:13:50.010Z",
+      "overall": 100,
+      "geoScore": 100,
+      "techScore": 100,
+      "contentScore": 100,
+      "competitorsReachable": 6,
+      "runner": "github-actions-cron"
+    },
     {
       "at": "2026-12-30T08:14:30.536Z",
       "overall": 86,
@@ -383,5 +476,11 @@
       "competitorsReachable": 6,
       "runner": "local-auditor-cli"
     }
-  ]
+  ],
+  "autoPrompt": {
+    "mode": "growth_expansion",
+    "openGaps": 0,
+    "title": "Todos los marcadores en 100/100 — Auto-Prompt de Expansión Orgánica",
+    "prompt": "Actúa como Staff Growth Engineer + Especialista SEO/GEO para CrossBox Ecuador ($0 ads).\nEstado verificado: Salud Global 100/100. Además, CrossHero cambió su web: audita sus precios nuevos y actualiza nuestra comparativa.\n\nEJECUTA EL SIGUIENTE SPRINT DE EXPANSIÓN:\n1. Crea 1 nueva guía SEO comparativa orientada a alta intención en Ecuador (ej. /crossfit/alternativas/aimharder o /crossfit/guias/cuanto-cuesta-abrir-box-crossfit-ecuador) y regístrala en generate-seo-pages.mjs, verify-seo-pages.mjs, sitemap.xml y llms.txt.\n2. Crea 1 nuevo experimento A/B de headline en /crossfit/precios (Z-test >= 30 visitas/variante) para subir conversión a /crecer ($0).\n3. Corre npm test + scripts/verify-seo-pages.mjs + node tools/growth-studio/scripts/live-monitor-and-audit.mjs y confirma 100/100 en todos los marcadores."
+  }
 }
