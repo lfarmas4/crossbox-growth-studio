@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.1.0",
-  "generatedAt": "2026-12-30T09:13:50.010Z",
-  "generatedAtEcuador": "30/12/2026, 4:13:50 a. m.",
+  "generatedAt": "2026-12-30T09:32:48.570Z",
+  "generatedAtEcuador": "30/12/2026, 4:32:48 a. m.",
   "runner": "github-actions-cron",
-  "runId": "52718925295",
+  "runId": "52721909783",
   "health": {
     "overall": 100,
     "status": "HEALTHY",
@@ -69,7 +69,7 @@
       {
         "url": "https://crossbox.lat/",
         "status": 200,
-        "ms": 337,
+        "ms": 144,
         "bytes": 48058,
         "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
         "canonical": "https://crossbox.lat/",
@@ -86,7 +86,7 @@
       {
         "url": "https://crossbox.lat/crossfit",
         "status": 200,
-        "ms": 257,
+        "ms": 192,
         "bytes": 43643,
         "title": "CrossBox para CrossFit en Ecuador y Latinoamérica",
         "canonical": "https://crossbox.lat/crossfit",
@@ -103,7 +103,7 @@
       {
         "url": "https://crossbox.lat/crossfit/precios",
         "status": 200,
-        "ms": 334,
+        "ms": 182,
         "bytes": 53498,
         "title": "Precios de software para boxes y gimnasios en Ecuador (USD) | CrossBox",
         "canonical": "https://crossbox.lat/crossfit/precios",
@@ -120,7 +120,7 @@
       {
         "url": "https://crossbox.lat/crossfit/blog",
         "status": 200,
-        "ms": 374,
+        "ms": 185,
         "bytes": 45732,
         "title": "Blog y Comparativas de Software para Boxes en Ecuador | CrossBox",
         "canonical": "https://crossbox.lat/crossfit/blog",
@@ -137,7 +137,7 @@
       {
         "url": "https://crossbox.lat/crecer",
         "status": 200,
-        "ms": 297,
+        "ms": 228,
         "bytes": 44711,
         "title": "Activa 1 módulo gratis para tu box o competencia en Ecuador | CrossBox",
         "canonical": "https://crossbox.lat/crecer",
@@ -156,7 +156,7 @@
   "technicalBenchmarks": {
     "score": 100,
     "verdict": "PASS",
-    "medianTtfbMs": 334,
+    "medianTtfbMs": 185,
     "checks": [
       {
         "code": "SCHEMA-JSONLD",
@@ -185,10 +185,10 @@
       {
         "code": "CWV-TTFB",
         "standard": "web.dev Core Web Vitals (Good <800ms)",
-        "label": "Latencia mediana TTFB (334ms < 800ms)",
+        "label": "Latencia mediana TTFB (185ms < 800ms)",
         "passed": true,
         "weight": 15,
-        "detail": "Mediana 334ms en 5 páginas"
+        "detail": "Mediana 185ms en 5 páginas"
       },
       {
         "code": "SEC-OWASP",
@@ -216,7 +216,7 @@
       "baselineUsd": "$99–$399/mes",
       "status": 200,
       "reachable": true,
-      "ms": 200,
+      "ms": 93,
       "title": "All-in-one Gym Management Software Pricing &amp; Plans - Wodify",
       "priceSignals": [
         "$100"
@@ -232,7 +232,7 @@
       "baselineUsd": "~$40–$90/mes",
       "status": 200,
       "reachable": true,
-      "ms": 474,
+      "ms": 243,
       "title": "Boxmagic - Portal de autenticación",
       "priceSignals": [],
       "sha": "65d5cae98d38",
@@ -246,13 +246,13 @@
       "baselineUsd": "€35–€120/mes",
       "status": 200,
       "reachable": true,
-      "ms": 612,
+      "ms": 354,
       "title": "CrossHero · Gym and studio management software",
       "priceSignals": [
         "€35",
         "€18,42"
       ],
-      "sha": "b74121a88177",
+      "sha": "2f04ac3107c7",
       "changedSinceLastRun": true,
       "error": null
     },
@@ -263,7 +263,7 @@
       "baselineUsd": "€45–€90/mes",
       "status": 200,
       "reachable": true,
-      "ms": 561,
+      "ms": 235,
       "title": "Software todo-en-uno para tu centro deportivo | AimHarder",
       "priceSignals": [],
       "sha": "9031580a81ca",
@@ -277,7 +277,7 @@
       "baselineUsd": "$69–$199/mes",
       "status": 200,
       "reachable": true,
-      "ms": 450,
+      "ms": 359,
       "title": "",
       "priceSignals": [],
       "sha": "05d0d774e9f2",
@@ -291,7 +291,7 @@
       "baselineUsd": "Variable / CRM genérico",
       "status": 200,
       "reachable": true,
-      "ms": 300,
+      "ms": 215,
       "title": "Sistema de reservas y clases para centros | Ficha Fit",
       "priceSignals": [],
       "sha": "c68907d909ed",
@@ -439,10 +439,19 @@
       "severity": "info",
       "area": "Competencia",
       "code": "DIFF",
-      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash b74121a88177)."
+      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash 2f04ac3107c7)."
     }
   ],
   "history": [
+    {
+      "at": "2026-12-30T09:32:48.570Z",
+      "overall": 100,
+      "geoScore": 100,
+      "techScore": 100,
+      "contentScore": 100,
+      "competitorsReachable": 6,
+      "runner": "github-actions-cron"
+    },
     {
       "at": "2026-12-30T09:13:50.010Z",
       "overall": 100,

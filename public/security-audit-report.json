@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T09:29:37.273Z",
-  "generatedAtEcuador": "30/12/2026, 4:29:37 a. m.",
-  "runner": "local-security-auditor",
+  "generatedAt": "2026-12-30T09:32:49.285Z",
+  "generatedAtEcuador": "30/12/2026, 4:32:49 a. m.",
+  "runner": "github-actions-cron",
   "targets": [
     "https://crossbox.lat",
     "https://lfarmas4.github.io/crossbox-growth-studio/"
@@ -249,6 +249,17 @@
       "at": "2026-12-30T09:29:37.273Z",
       "atEcuador": "30/12/2026, 4:29:37 a. m.",
       "runner": "local-security-auditor",
+      "overallScore": 56,
+      "totalPassed": 10,
+      "totalTests": 18,
+      "grade": "D",
+      "falsePositivesCaughtCount": 2
+    },
+    {
+      "label": "cloud-cron",
+      "at": "2026-12-30T09:32:49.285Z",
+      "atEcuador": "30/12/2026, 4:32:49 a. m.",
+      "runner": "github-actions-cron",
       "overallScore": 56,
       "totalPassed": 10,
       "totalTests": 18,
