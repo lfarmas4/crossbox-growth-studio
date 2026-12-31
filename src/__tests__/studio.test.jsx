@@ -187,6 +187,12 @@ describe('CrossBox Growth Studio — Standalone Engine, Active Auditor & 7-Tab U
     expect(screen.getByText(/PostHog for Startups/i)).toBeInTheDocument();
     expect(screen.getByText(/aquasecurity\/trivy/i)).toBeInTheDocument();
 
+    // Tab 3b: Media & Video Hub (MP4 Reels, Carruseles 1080x1350, RSS)
+    fireEvent.click(screen.getByRole('button', { name: /Media & Video/i }));
+    expect(screen.getByText(/Videos Verticales MP4 Listos/i)).toBeInTheDocument();
+    expect(screen.getByText(/Carrusel 4 Láminas/i)).toBeInTheDocument();
+    expect(screen.getByText(/Feed RSS 2\.0/i)).toBeInTheDocument();
+
     // Tab 4: Contenido 1→10 + Badge OSP en vivo
     fireEvent.click(screen.getByRole('button', { name: /Contenido 1→10/i }));
     expect(screen.getByText(/Auditor Activo OSP \+ Promptfoo: 100\/100 \(PASS\)/i)).toBeInTheDocument();
