@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-30T19:28:15.406Z",
-  "generatedAtEcuador": "30/12/2026, 2:28:15 p. m.",
+  "generatedAt": "2026-12-31T06:09:10.715Z",
+  "generatedAtEcuador": "31/12/2026, 1:09:10 a. m.",
   "runner": "github-actions-cron",
   "targets": [
     "https://crossbox.lat",
@@ -55,7 +55,7 @@
             "role": "Test C (Contraste TLS + CAA)",
             "label": "TLS 1.3 + cert >14d + DNS CAA (pki.goog & letsencrypt.org)",
             "passed": false,
-            "evidence": "Proto=TLSv1.3, cert=58d, CAA=[ninguno]"
+            "evidence": "Proto=TLSv1.3, cert=57d, CAA=[ninguno]"
           }
         ]
       },
@@ -147,7 +147,7 @@
             "role": "Test B (Contraste Secretos)",
             "label": "0 llaves privadas / tokens (PRIVATE KEY, ghp_, sk_live_, PAT) en código y bundles vivos",
             "passed": true,
-            "evidence": "Secretos detectados=0 (8 archivos + bundles vivos)"
+            "evidence": "Secretos detectados=0 (9 archivos + bundles vivos)"
           },
           {
             "id": "D4-C",
@@ -213,7 +213,7 @@
             "role": "Test B (Contraste WhatsApp/Meta OG)",
             "label": "Tags og:* dentro de los primeros 60 KB de HTML + og:image JPEG/PNG/WebP < 300 KB",
             "passed": true,
-            "evidence": "offsetOG=2405B, ogImage=273594B (image/png)"
+            "evidence": "offsetOG=2831B, ogImage=273594B (image/png)"
           },
           {
             "id": "D6-C",
@@ -230,7 +230,7 @@
     "currentScore": 72,
     "remainingTests": 5,
     "title": "Auto-Prompt Exacto para Subir de 72% → 100% (5 tests por cerrar)",
-    "prompt": "Actúa como Principal AppSec, Privacy (LOPDP Ecuador) & GEO Architect sobre lfarmas4/crossbox-app, DNS de crossbox.lat y lfarmas4/crossbox-growth-studio.\nScore contrastado actual: 72% (13/18 tests verificables aprobados; 2 falsos positivos detectados por contraste).\n\nBRECHAS EXACTAS VERIFICADAS QUE IMPIDEN EL 100%:\n- [D1-C · 1. Transporte HTTPS, TLS 1.3 & DNS CAA] TLS 1.3 + cert >14d + DNS CAA (pki.goog & letsencrypt.org) | Evidencia actual: Proto=TLSv1.3, cert=58d, CAA=[ninguno] (RFC 6797 · RFC 8446 · RFC 8659 · OWASP A04)\n- [D3-A · 3. DNS Email Anti-Spoofing (SPF/DMARC) & security.txt] Dominio @crossbox.lat tiene registros MX y SPF (v=spf1) | Evidencia actual: MX=0, SPF=ausente (RFC 7208 · RFC 7489 · RFC 9116 · Apple Branded Mail)\n- [D3-B · 3. DNS Email Anti-Spoofing (SPF/DMARC) & security.txt] _dmarc.crossbox.lat exige p=quarantine o p=reject (NO p=none) | Evidencia actual: v=DMARC1; p=none; (RFC 7208 · RFC 7489 · RFC 9116 · Apple Branded Mail)\n- [D3-C · 3. DNS Email Anti-Spoofing (SPF/DMARC) & security.txt] /.well-known/security.txt servido en text/plain con contacto @crossbox.lat (sin Gmail) | Evidencia actual: HTTP 200, type=text/plain; charset=utf-8, gmail=true (RFC 7208 · RFC 7489 · RFC 9116 · Apple Branded Mail)\n- [D6-C · 6. Ciencia IA/GEO (Papers) & Programas Startups / LOPDP] /privacidad y /borrar-cuenta prerenderizados + >=3 sameAs + 0 Gmail público | Evidencia actual: privSSG=true, delSSG=true, sameAs=1, gmailPúblico=true (Aggarwal KDD '24 · Chen '25 · Meta Spec · LOPDP/SPDP 2026)\n\nPLAN DE EJECUCIÓN EN 3 OLEADAS HASTA 100%:\nOLEADA 1 — DNS & Correo Corporativo ($0, Namecheap/Cloudflare + Zoho Mail Forever Free):\n  1. Configura MX + SPF (v=spf1 include:zoho.com ~all) + DKIM 2048-bit + DMARC (_dmarc.crossbox.lat: v=DMARC1; p=quarantine; pct=100; sp=reject; rua=mailto:dmarc@crossbox.lat).\n  2. Publica CAA dual obligatorio para Firebase Hosting: 0 issue \"pki.goog\" y 0 issue \"letsencrypt.org\".\n  3. Reemplaza el Gmail personal por security@crossbox.lat / privacidad@crossbox.lat / hola@crossbox.lat en /.well-known/security.txt, index.html JSON-LD y páginas legales.\n\nOLEADA 2 — PR de Hardening & LOPDP/GEO en lfarmas4/crossbox-app (desplegado vía CI/CD CrossBox):\n  1. Endurece firebase.json: agrega Cross-Origin-Opener-Policy: same-origin-allow-popups, elimina localhost:8765 de prod CSP, migra scripts inline para quitar unsafe-inline/unsafe-eval y fija object-src 'none'.\n  2. Prerenderiza /privacidad, /terminos, /cookies, /crossfit/legal y /borrar-cuenta en generate-seo-pages.mjs + enlaza en footer; actualiza DPA a 48h (SPDP-SPD-2026-0040-R), bloquea PostHog hasta readStoredConsent() y quita etiqueta \"DPO\" al fundador (SPDP-SPD-2025-0028-R).\n  3. Añade OAI-SearchBot, Claude-SearchBot, meta-webindexer, Meta-ExternalAgent y facebookexternalhit en robots.txt, publica /llms-full.txt, optimiza og:image a <250 KB (1200x630) dentro de los primeros 60 KB del <head>, y añade >=3 enlaces reales a Organization.sameAs (LinkedIn, G2/Capterra, Crunchbase, Play Store).\n\nOLEADA 3 — Contraste Final y Aplicaciones ($72,000+ en créditos):\n  1. Re-ejecuta `node tools/growth-studio/scripts/security-and-standards-audit.mjs --pass=3` hasta confirmar 18/18 (100%) y 0 falsos positivos.\n  2. Migra Growth Studio a subdominio dedicado (studio.crossbox.lat en Cloudflare Pages) para eliminar riesgo de origen compartido en GitHub Pages.\n  3. Envía solicitudes a PostHog ($50k), Cloudflare Tier 3 ($10k), Sentry ($5k), Google Start ($2k), AWS Activate ($1k-$5k), Apple Branded Mail y G2 Digital Markets."
+    "prompt": "Actúa como Principal AppSec, Privacy (LOPDP Ecuador) & GEO Architect sobre lfarmas4/crossbox-app, DNS de crossbox.lat y lfarmas4/crossbox-growth-studio.\nScore contrastado actual: 72% (13/18 tests verificables aprobados; 2 falsos positivos detectados por contraste).\n\nBRECHAS EXACTAS VERIFICADAS QUE IMPIDEN EL 100%:\n- [D1-C · 1. Transporte HTTPS, TLS 1.3 & DNS CAA] TLS 1.3 + cert >14d + DNS CAA (pki.goog & letsencrypt.org) | Evidencia actual: Proto=TLSv1.3, cert=57d, CAA=[ninguno] (RFC 6797 · RFC 8446 · RFC 8659 · OWASP A04)\n- [D3-A · 3. DNS Email Anti-Spoofing (SPF/DMARC) & security.txt] Dominio @crossbox.lat tiene registros MX y SPF (v=spf1) | Evidencia actual: MX=0, SPF=ausente (RFC 7208 · RFC 7489 · RFC 9116 · Apple Branded Mail)\n- [D3-B · 3. DNS Email Anti-Spoofing (SPF/DMARC) & security.txt] _dmarc.crossbox.lat exige p=quarantine o p=reject (NO p=none) | Evidencia actual: v=DMARC1; p=none; (RFC 7208 · RFC 7489 · RFC 9116 · Apple Branded Mail)\n- [D3-C · 3. DNS Email Anti-Spoofing (SPF/DMARC) & security.txt] /.well-known/security.txt servido en text/plain con contacto @crossbox.lat (sin Gmail) | Evidencia actual: HTTP 200, type=text/plain; charset=utf-8, gmail=true (RFC 7208 · RFC 7489 · RFC 9116 · Apple Branded Mail)\n- [D6-C · 6. Ciencia IA/GEO (Papers) & Programas Startups / LOPDP] /privacidad y /borrar-cuenta prerenderizados + >=3 sameAs + 0 Gmail público | Evidencia actual: privSSG=true, delSSG=true, sameAs=1, gmailPúblico=true (Aggarwal KDD '24 · Chen '25 · Meta Spec · LOPDP/SPDP 2026)\n\nPLAN DE EJECUCIÓN EN 3 OLEADAS HASTA 100%:\nOLEADA 1 — DNS & Correo Corporativo ($0, Namecheap/Cloudflare + Zoho Mail Forever Free):\n  1. Configura MX + SPF (v=spf1 include:zoho.com ~all) + DKIM 2048-bit + DMARC (_dmarc.crossbox.lat: v=DMARC1; p=quarantine; pct=100; sp=reject; rua=mailto:dmarc@crossbox.lat).\n  2. Publica CAA dual obligatorio para Firebase Hosting: 0 issue \"pki.goog\" y 0 issue \"letsencrypt.org\".\n  3. Reemplaza el Gmail personal por security@crossbox.lat / privacidad@crossbox.lat / hola@crossbox.lat en /.well-known/security.txt, index.html JSON-LD y páginas legales.\n\nOLEADA 2 — PR de Hardening & LOPDP/GEO en lfarmas4/crossbox-app (desplegado vía CI/CD CrossBox):\n  1. Endurece firebase.json: agrega Cross-Origin-Opener-Policy: same-origin-allow-popups, elimina localhost:8765 de prod CSP, migra scripts inline para quitar unsafe-inline/unsafe-eval y fija object-src 'none'.\n  2. Prerenderiza /privacidad, /terminos, /cookies, /crossfit/legal y /borrar-cuenta en generate-seo-pages.mjs + enlaza en footer; actualiza DPA a 48h (SPDP-SPD-2026-0040-R), bloquea PostHog hasta readStoredConsent() y quita etiqueta \"DPO\" al fundador (SPDP-SPD-2025-0028-R).\n  3. Añade OAI-SearchBot, Claude-SearchBot, meta-webindexer, Meta-ExternalAgent y facebookexternalhit en robots.txt, publica /llms-full.txt, optimiza og:image a <250 KB (1200x630) dentro de los primeros 60 KB del <head>, y añade >=3 enlaces reales a Organization.sameAs (LinkedIn, G2/Capterra, Crunchbase, Play Store).\n\nOLEADA 3 — Contraste Final y Aplicaciones ($72,000+ en créditos):\n  1. Re-ejecuta `node tools/growth-studio/scripts/security-and-standards-audit.mjs --pass=3` hasta confirmar 18/18 (100%) y 0 falsos positivos.\n  2. Migra Growth Studio a subdominio dedicado (studio.crossbox.lat en Cloudflare Pages) para eliminar riesgo de origen compartido en GitHub Pages.\n  3. Envía solicitudes a PostHog ($50k), Cloudflare Tier 3 ($10k), Sentry ($5k), Google Start ($2k), AWS Activate ($1k-$5k), Apple Branded Mail y G2 Digital Markets."
   },
   "passes": [
     {
@@ -281,6 +281,17 @@
       "label": "cloud-cron",
       "at": "2026-12-30T19:28:15.406Z",
       "atEcuador": "30/12/2026, 2:28:15 p. m.",
+      "runner": "github-actions-cron",
+      "overallScore": 72,
+      "totalPassed": 13,
+      "totalTests": 18,
+      "grade": "C",
+      "falsePositivesCaughtCount": 2
+    },
+    {
+      "label": "cloud-cron",
+      "at": "2026-12-31T06:09:10.715Z",
+      "atEcuador": "31/12/2026, 1:09:10 a. m.",
       "runner": "github-actions-cron",
       "overallScore": 72,
       "totalPassed": 13,
