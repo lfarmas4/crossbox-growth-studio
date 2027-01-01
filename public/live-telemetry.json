@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.1.0",
-  "generatedAt": "2026-12-31T23:30:32.457Z",
-  "generatedAtEcuador": "31/12/2026, 6:30:32 p. m.",
+  "generatedAt": "2027-01-01T06:43:51.320Z",
+  "generatedAtEcuador": "1/1/2027, 1:43:51 a. m.",
   "runner": "github-actions-cron",
-  "runId": "53055673005",
+  "runId": "53102279772",
   "health": {
     "overall": 100,
     "status": "HEALTHY",
@@ -69,7 +69,7 @@
       {
         "url": "https://crossbox.lat/",
         "status": 200,
-        "ms": 150,
+        "ms": 417,
         "bytes": 27251,
         "title": "CrossBox | Software para gimnasios y eventos en Ecuador",
         "canonical": "https://crossbox.lat/",
@@ -86,7 +86,7 @@
       {
         "url": "https://crossbox.lat/crossfit",
         "status": 200,
-        "ms": 167,
+        "ms": 437,
         "bytes": 13431,
         "title": "CrossBox para CrossFit en Ecuador y Latinoamérica",
         "canonical": "https://crossbox.lat/crossfit",
@@ -103,7 +103,7 @@
       {
         "url": "https://crossbox.lat/crossfit/precios",
         "status": 200,
-        "ms": 202,
+        "ms": 491,
         "bytes": 22815,
         "title": "Precios de software para boxes y gimnasios en Ecuador (USD) | CrossBox",
         "canonical": "https://crossbox.lat/crossfit/precios",
@@ -120,7 +120,7 @@
       {
         "url": "https://crossbox.lat/crossfit/blog",
         "status": 200,
-        "ms": 167,
+        "ms": 489,
         "bytes": 16292,
         "title": "Blog y Comparativas de Software para Boxes en Ecuador | CrossBox",
         "canonical": "https://crossbox.lat/crossfit/blog",
@@ -137,7 +137,7 @@
       {
         "url": "https://crossbox.lat/crecer",
         "status": 200,
-        "ms": 189,
+        "ms": 621,
         "bytes": 14028,
         "title": "Activa 1 módulo gratis para tu box o competencia en Ecuador | CrossBox",
         "canonical": "https://crossbox.lat/crecer",
@@ -156,7 +156,7 @@
   "technicalBenchmarks": {
     "score": 100,
     "verdict": "PASS",
-    "medianTtfbMs": 167,
+    "medianTtfbMs": 489,
     "checks": [
       {
         "code": "SCHEMA-JSONLD",
@@ -185,10 +185,10 @@
       {
         "code": "CWV-TTFB",
         "standard": "web.dev Core Web Vitals (Good <800ms)",
-        "label": "Latencia mediana TTFB (167ms < 800ms)",
+        "label": "Latencia mediana TTFB (489ms < 800ms)",
         "passed": true,
         "weight": 15,
-        "detail": "Mediana 167ms en 5 páginas"
+        "detail": "Mediana 489ms en 5 páginas"
       },
       {
         "code": "SEC-OWASP",
@@ -216,13 +216,13 @@
       "baselineUsd": "$99–$399/mes",
       "status": 200,
       "reachable": true,
-      "ms": 96,
+      "ms": 214,
       "title": "All-in-one Gym Management Software Pricing &amp; Plans - Wodify",
       "priceSignals": [
         "$100"
       ],
       "sha": "19617ec97dff",
-      "changedSinceLastRun": true,
+      "changedSinceLastRun": false,
       "error": null
     },
     {
@@ -232,7 +232,7 @@
       "baselineUsd": "~$40–$90/mes",
       "status": 200,
       "reachable": true,
-      "ms": 268,
+      "ms": 448,
       "title": "Boxmagic - Portal de autenticación",
       "priceSignals": [],
       "sha": "65d5cae98d38",
@@ -246,13 +246,13 @@
       "baselineUsd": "€35–€120/mes",
       "status": 200,
       "reachable": true,
-      "ms": 612,
+      "ms": 457,
       "title": "CrossHero · Gym and studio management software",
       "priceSignals": [
         "€35",
         "€18,42"
       ],
-      "sha": "29da15f2d40d",
+      "sha": "2e5fc00fdfe7",
       "changedSinceLastRun": true,
       "error": null
     },
@@ -263,7 +263,7 @@
       "baselineUsd": "€45–€90/mes",
       "status": 200,
       "reachable": true,
-      "ms": 414,
+      "ms": 388,
       "title": "Software todo-en-uno para tu centro deportivo | AimHarder",
       "priceSignals": [],
       "sha": "9031580a81ca",
@@ -277,7 +277,7 @@
       "baselineUsd": "$69–$199/mes",
       "status": 200,
       "reachable": true,
-      "ms": 373,
+      "ms": 490,
       "title": "",
       "priceSignals": [],
       "sha": "05d0d774e9f2",
@@ -291,7 +291,7 @@
       "baselineUsd": "Variable / CRM genérico",
       "status": 200,
       "reachable": true,
-      "ms": 199,
+      "ms": 367,
       "title": "Sistema de reservas y clases para centros | Ficha Fit",
       "priceSignals": [],
       "sha": "c68907d909ed",
@@ -300,15 +300,15 @@
     }
   ],
   "dailyCreation": {
-    "dateUtc": "2026-12-31",
-    "sourcePresetSlug": "wodify",
-    "sourcePresetTitle": "CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año)",
+    "dateUtc": "2027-01-01",
+    "sourcePresetSlug": "boxmagic",
+    "sourcePresetTitle": "CrossBox vs BoxMagic para Boxes Funcionales en Ecuador",
     "trendSpotlight": {
-      "id": "TR-01",
-      "trend": "Competencias híbridas estilo HYROX en Quito y Guayaquil",
+      "id": "TR-02",
+      "trend": "Boxes ecuatorianos recortando licencias extranjeras >$100/mes",
       "intent": "BoFu",
-      "hook": "¿Vas a organizar un HYROX o Throwdown en Ecuador? Hazlo sin Excel con jueces móviles y boletos QR gratis ($0).",
-      "cta": "/crecer?src=trend_hyrox"
+      "hook": "Cómo liberar $1,500 USD al año en tu box cambiando software gringo por CrossBox Ecuador.",
+      "cta": "/crossfit/calculadora"
     },
     "audit": {
       "score": 100,
@@ -362,34 +362,34 @@
       ],
       "fixes": [],
       "metrics": {
-        "reelWords": 78,
+        "reelWords": 86,
         "slidesCount": 6,
         "xThreadCount": 3,
-        "maxTweetLen": 237,
+        "maxTweetLen": 239,
         "storiesCount": 2,
         "trackedUtmLinks": 6
       }
     },
     "pack": {
-      "topic": "CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año)",
-      "reelScript": "HOOK (0–3s): Si administras un box de CrossFit en Ecuador, tienes que ver esto sobre \"CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año)\".\n\nDESARROLLO (3–25s):\n1) Ahorro anual de $1,200+ USD frente a licencias norteamericanas en dólares\n2) Pagos locales en Ecuador: efectivo, transferencia, abonos y corte de caja diario\n3) Incluye competencias con jueces móviles, boletos QR y tiendas NEXO sin add-ons\n\nCTA (25–35s): Comenta \"BOX\" o entra a https://crossbox.lat/crecer?utm_source=tiktok&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-wodify-en-ecuador-y- y activa 1 módulo GRATIS ($0).",
+      "topic": "CrossBox vs BoxMagic para Boxes Funcionales en Ecuador",
+      "reelScript": "HOOK (0–3s): Si administras un box de CrossFit en Ecuador, tienes que ver esto sobre \"CrossBox vs BoxMagic para Boxes Funcionales en Ecuador\".\n\nDESARROLLO (3–25s):\n1) Precios abiertos en USD: $25 (<=50), $50 (<=100) y $100 (ilimitados) sin amarres\n2) Coliseo de PRs y Competencia del Mes para frenar la fuga de atletas en los primeros 90 días\n3) Eventos y boletos QR visuales + tiendas conectadas NEXO en la misma app\n\nCTA (25–35s): Comenta \"BOX\" o entra a https://crossbox.lat/crecer?utm_source=tiktok&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-boxmagic-para-boxes- y activa 1 módulo GRATIS ($0).",
       "carouselSlides": [
-        "SLIDE 1 (PORTADA): CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año) — Guía real en USD para Ecuador",
-        "SLIDE 2 (DOLOR): Comparamos Wodify ($99–$399/mes) frente a CrossBox ($25/$50/$100 USD) con pagos por transferencia local, factura RUC, competencias QR y soporte en Ecuador.",
-        "SLIDE 3 (CLAVE 1): Ahorro anual de $1,200+ USD frente a licencias norteamericanas en dólares",
-        "SLIDE 4 (CLAVE 2): Pagos locales en Ecuador: efectivo, transferencia, abonos y corte de caja diario",
-        "SLIDE 5 (FAQ): ¿Cuánto ahorra un box de 80 atletas frente a Wodify? → Más de $1,200 USD al año pasando al plan Estándar de $50/mes en Ecuador.",
-        "SLIDE 6 (CTA): Guarda este post y empieza hoy en $0 → https://crossbox.lat/crossfit/alternativas/wodify?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-wodify-en-ecuador-y-"
+        "SLIDE 1 (PORTADA): CrossBox vs BoxMagic para Boxes Funcionales en Ecuador — Guía real en USD para Ecuador",
+        "SLIDE 2 (DOLOR): Por qué los boxes que crecen más allá de 50 atletas eligen retención gamificada (Coliseo PRs), competencias QR y tiendas NEXO con tarifas claras en USD.",
+        "SLIDE 3 (CLAVE 1): Precios abiertos en USD: $25 (<=50), $50 (<=100) y $100 (ilimitados) sin amarres",
+        "SLIDE 4 (CLAVE 2): Coliseo de PRs y Competencia del Mes para frenar la fuga de atletas en los primeros 90 días",
+        "SLIDE 5 (FAQ): ¿Puedo probar primero solo eventos o tienda? → Sí, en crossbox.lat/crecer activas 1 módulo gratis ($0) sin apagar tu sistema actual.",
+        "SLIDE 6 (CTA): Guarda este post y empieza hoy en $0 → https://crossbox.lat/crossfit/alternativas/boxmagic?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-boxmagic-para-boxes-"
       ],
-      "linkedinPost": "Hablando con dueños de boxes en Quito, Guayaquil y Cuenca, este tema sale todas las semanas: CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año).\n\nComparamos Wodify ($99–$399/mes) frente a CrossBox ($25/$50/$100 USD) con pagos por transferencia local, factura RUC, competencias QR y soporte en Ecuador.\n\n3 claves concretas en USD:\n→ Ahorro anual de $1,200+ USD frente a licencias norteamericanas en dólares\n→ Pagos locales en Ecuador: efectivo, transferencia, abonos y corte de caja diario\n→ Incluye competencias con jueces móviles, boletos QR y tiendas NEXO sin add-ons\n\nRevisa el análisis completo y la plantilla financiera Excel gratuita aquí:\nhttps://crossbox.lat/crossfit/alternativas/wodify?utm_source=linkedin&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-wodify-en-ecuador-y-\n\n#CrossFitEcuador #SaaSEcuador #EmprendimientoEcuador",
+      "linkedinPost": "Hablando con dueños de boxes en Quito, Guayaquil y Cuenca, este tema sale todas las semanas: CrossBox vs BoxMagic para Boxes Funcionales en Ecuador.\n\nPor qué los boxes que crecen más allá de 50 atletas eligen retención gamificada (Coliseo PRs), competencias QR y tiendas NEXO con tarifas claras en USD.\n\n3 claves concretas en USD:\n→ Precios abiertos en USD: $25 (<=50), $50 (<=100) y $100 (ilimitados) sin amarres\n→ Coliseo de PRs y Competencia del Mes para frenar la fuga de atletas en los primeros 90 días\n→ Eventos y boletos QR visuales + tiendas conectadas NEXO en la misma app\n\nRevisa el análisis completo y la plantilla financiera Excel gratuita aquí:\nhttps://crossbox.lat/crossfit/alternativas/boxmagic?utm_source=linkedin&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-boxmagic-para-boxes-\n\n#CrossFitEcuador #SaaSEcuador #EmprendimientoEcuador",
       "xThread": [
-        "1/3 CrossBox vs Wodify en Ecuador y LATAM (Ahorro $1,200+/año)\n\nComparamos Wodify ($99–$399/mes) frente a CrossBox ($25/$50/$100 USD) con pagos por transferencia local, \n\nNúmeros reales en USD para Ecuador 👇",
-        "2/3 Lo que más impacta tu caja:\n• Ahorro anual de $1,200+ USD frente a licencias norteamericanas en dólares\n• Pagos locales en Ecuador: efectivo, transferencia, abonos y corte de caja diario",
-        "3/3 Guía completa + calculadora gratuita USD:\nhttps://crossbox.lat/crossfit/alternativas/wodify?utm_source=x&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-wodify-en-ecuador-y-\n\nO activa un módulo gratis en crossbox.lat/crecer"
+        "1/3 CrossBox vs BoxMagic para Boxes Funcionales en Ecuador\n\nPor qué los boxes que crecen más allá de 50 atletas eligen retención gamificada (Coliseo PRs), competenci\n\nNúmeros reales en USD para Ecuador 👇",
+        "2/3 Lo que más impacta tu caja:\n• Precios abiertos en USD: $25 (<=50), $50 (<=100) y $100 (ilimitados) sin amarres\n• Coliseo de PRs y Competencia del Mes para frenar la fuga de atletas en los primeros 90 días",
+        "3/3 Guía completa + calculadora gratuita USD:\nhttps://crossbox.lat/crossfit/alternativas/boxmagic?utm_source=x&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-boxmagic-para-boxes-\n\nO activa un módulo gratis en crossbox.lat/crecer"
       ],
       "stories": [
-        "STORY 1 (Encuesta IG): ¿Cómo controlas hoy los pagos y reservas en tu box? [Excel + WhatsApp] / [Software pagado] → https://crossbox.lat/crossfit/calculadora?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-wodify-en-ecuador-y-",
-        "STORY 2 (CTA /crecer): Activa GRATIS ($0) Boletos QR para tu competencia o Tienda NEXO → https://crossbox.lat/crecer?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-wodify-en-ecuador-y-"
+        "STORY 1 (Encuesta IG): ¿Cómo controlas hoy los pagos y reservas en tu box? [Excel + WhatsApp] / [Software pagado] → https://crossbox.lat/crossfit/calculadora?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-boxmagic-para-boxes-",
+        "STORY 2 (CTA /crecer): Activa GRATIS ($0) Boletos QR para tu competencia o Tienda NEXO → https://crossbox.lat/crecer?utm_source=instagram&utm_medium=organic_social&utm_campaign=studio_crossbox-vs-boxmagic-para-boxes-"
       ]
     }
   },
@@ -439,16 +439,19 @@
       "severity": "info",
       "area": "Competencia",
       "code": "DIFF",
-      "message": "Wodify cambió contenido/precios en https://www.wodify.com/pricing (nuevo hash 19617ec97dff)."
-    },
-    {
-      "severity": "info",
-      "area": "Competencia",
-      "code": "DIFF",
-      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash 29da15f2d40d)."
+      "message": "CrossHero cambió contenido/precios en https://crosshero.com/ (nuevo hash 2e5fc00fdfe7)."
     }
   ],
   "history": [
+    {
+      "at": "2027-01-01T06:43:51.320Z",
+      "overall": 100,
+      "geoScore": 100,
+      "techScore": 100,
+      "contentScore": 100,
+      "competitorsReachable": 6,
+      "runner": "github-actions-cron"
+    },
     {
       "at": "2026-12-31T23:30:32.457Z",
       "overall": 100,
@@ -541,6 +544,6 @@
     "mode": "growth_expansion",
     "openGaps": 0,
     "title": "Todos los marcadores en 100/100 — Auto-Prompt de Expansión Orgánica",
-    "prompt": "Actúa como Staff Growth Engineer + Especialista SEO/GEO para CrossBox Ecuador ($0 ads).\nEstado verificado: Salud Global 100/100. Además, Wodify, CrossHero cambió su web: audita sus precios nuevos y actualiza nuestra comparativa.\n\nEJECUTA EL SIGUIENTE SPRINT DE EXPANSIÓN:\n1. Crea 1 nueva guía SEO comparativa orientada a alta intención en Ecuador (ej. /crossfit/alternativas/aimharder o /crossfit/guias/cuanto-cuesta-abrir-box-crossfit-ecuador) y regístrala en generate-seo-pages.mjs, verify-seo-pages.mjs, sitemap.xml y llms.txt.\n2. Crea 1 nuevo experimento A/B de headline en /crossfit/precios (Z-test >= 30 visitas/variante) para subir conversión a /crecer ($0).\n3. Corre npm test + scripts/verify-seo-pages.mjs + node tools/growth-studio/scripts/live-monitor-and-audit.mjs y confirma 100/100 en todos los marcadores."
+    "prompt": "Actúa como Staff Growth Engineer + Especialista SEO/GEO para CrossBox Ecuador ($0 ads).\nEstado verificado: Salud Global 100/100. Además, CrossHero cambió su web: audita sus precios nuevos y actualiza nuestra comparativa.\n\nEJECUTA EL SIGUIENTE SPRINT DE EXPANSIÓN:\n1. Crea 1 nueva guía SEO comparativa orientada a alta intención en Ecuador (ej. /crossfit/alternativas/aimharder o /crossfit/guias/cuanto-cuesta-abrir-box-crossfit-ecuador) y regístrala en generate-seo-pages.mjs, verify-seo-pages.mjs, sitemap.xml y llms.txt.\n2. Crea 1 nuevo experimento A/B de headline en /crossfit/precios (Z-test >= 30 visitas/variante) para subir conversión a /crecer ($0).\n3. Corre npm test + scripts/verify-seo-pages.mjs + node tools/growth-studio/scripts/live-monitor-and-audit.mjs y confirma 100/100 en todos los marcadores."
   }
 }
