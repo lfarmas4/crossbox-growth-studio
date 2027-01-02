@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2027-01-02T05:59:24.790Z",
-  "generatedAtEcuador": "2/1/2027, 12:59:24 a. m.",
+  "generatedAt": "2027-01-02T13:34:03.423Z",
+  "generatedAtEcuador": "2/1/2027, 8:34:03 a. m.",
   "runner": "github-actions-cron",
   "targets": [
     "https://crossbox.lat",
@@ -234,17 +234,6 @@
   },
   "passes": [
     {
-      "label": "pass2-post-hardening",
-      "at": "2026-12-30T09:29:37.273Z",
-      "atEcuador": "30/12/2026, 4:29:37 a. m.",
-      "runner": "local-security-auditor",
-      "overallScore": 56,
-      "totalPassed": 10,
-      "totalTests": 18,
-      "grade": "D",
-      "falsePositivesCaughtCount": 2
-    },
-    {
       "label": "cloud-cron",
       "at": "2026-12-30T09:32:49.285Z",
       "atEcuador": "30/12/2026, 4:32:49 a. m.",
@@ -336,6 +325,17 @@
       "label": "cloud-cron",
       "at": "2027-01-02T05:59:24.790Z",
       "atEcuador": "2/1/2027, 12:59:24 a. m.",
+      "runner": "github-actions-cron",
+      "overallScore": 72,
+      "totalPassed": 13,
+      "totalTests": 18,
+      "grade": "C",
+      "falsePositivesCaughtCount": 2
+    },
+    {
+      "label": "cloud-cron",
+      "at": "2027-01-02T13:34:03.423Z",
+      "atEcuador": "2/1/2027, 8:34:03 a. m.",
       "runner": "github-actions-cron",
       "overallScore": 72,
       "totalPassed": 13,
